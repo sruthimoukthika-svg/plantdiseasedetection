@@ -4,123 +4,98 @@
   "note": "PlantDoc was never used for training, calibration or model selection. The full production pipeline including rejection is run, so these numbers reflect user experience.",
   "backbone": "efficientnet_b0",
   "n_images": 105,
-  "coverage": 0.5048,
-  "accuracy_given_covered": 0.5472,
-  "useful_rate_correct_over_total": 0.2762,
-  "crop_accuracy_given_covered": 0.9245,
-  "macro_f1_rejection_counts_as_miss": 0.2925,
+  "coverage": 0.3429,
+  "accuracy_given_covered": 0.6389,
+  "useful_rate_correct_over_total": 0.219,
+  "crop_accuracy_given_covered": 0.9444,
+  "macro_f1_rejection_counts_as_miss": 0.2583,
   "rejection_reasons": {
-    "unsupported_image": 52
+    "unsupported_image": 69
   },
   "per_class": {
     "grape/black_rot": {
       "n": 8,
-      "coverage": 0.625,
+      "coverage": 0.5,
       "accuracy_given_covered": 1.0,
-      "correct": 5
+      "correct": 4
     },
     "grape/healthy": {
       "n": 12,
-      "coverage": 0.6667,
+      "coverage": 0.5833,
       "accuracy_given_covered": 1.0,
-      "correct": 8
+      "correct": 7
     },
     "potato/early_blight": {
       "n": 8,
-      "coverage": 0.875,
-      "accuracy_given_covered": 0.2857,
+      "coverage": 0.75,
+      "accuracy_given_covered": 0.3333,
       "correct": 2
     },
     "potato/late_blight": {
       "n": 8,
-      "coverage": 0.5,
-      "accuracy_given_covered": 0.75,
-      "correct": 3
+      "coverage": 0.375,
+      "accuracy_given_covered": 0.6667,
+      "correct": 2
     },
     "tomato/bacterial_spot": {
       "n": 9,
-      "coverage": 0.4444,
+      "coverage": 0.3333,
       "accuracy_given_covered": 0.0,
       "correct": 0
     },
     "tomato/early_blight": {
       "n": 9,
-      "coverage": 0.6667,
-      "accuracy_given_covered": 0.3333,
+      "coverage": 0.5556,
+      "accuracy_given_covered": 0.4,
       "correct": 2
     },
     "tomato/healthy": {
       "n": 8,
-      "coverage": 0.125,
-      "accuracy_given_covered": 0.0,
+      "coverage": 0.0,
+      "accuracy_given_covered": 0,
       "correct": 0
     },
     "tomato/late_blight": {
       "n": 10,
-      "coverage": 0.4,
-      "accuracy_given_covered": 0.25,
-      "correct": 1
+      "coverage": 0.1,
+      "accuracy_given_covered": 0.0,
+      "correct": 0
     },
     "tomato/leaf_mold": {
       "n": 6,
-      "coverage": 0.6667,
-      "accuracy_given_covered": 0.75,
-      "correct": 3
+      "coverage": 0.3333,
+      "accuracy_given_covered": 1.0,
+      "correct": 2
     },
     "tomato/mosaic_virus": {
       "n": 10,
-      "coverage": 0.3,
-      "accuracy_given_covered": 0.6667,
+      "coverage": 0.2,
+      "accuracy_given_covered": 1.0,
       "correct": 2
     },
     "tomato/septoria_leaf_spot": {
       "n": 11,
-      "coverage": 0.4545,
-      "accuracy_given_covered": 0.6,
-      "correct": 3
+      "coverage": 0.2727,
+      "accuracy_given_covered": 0.6667,
+      "correct": 2
     },
     "tomato/yellow_leaf_curl_virus": {
       "n": 6,
-      "coverage": 0.3333,
-      "accuracy_given_covered": 0.0,
+      "coverage": 0.0,
+      "accuracy_given_covered": 0,
       "correct": 0
     }
   },
   "top_confusions": [
-    {
-      "true": "tomato/bacterial_spot",
-      "predicted": "tomato/septoria_leaf_spot",
-      "count": 3
-    },
     {
       "true": "potato/early_blight",
       "predicted": "potato/late_blight",
       "count": 3
     },
     {
-      "true": "tomato/septoria_leaf_spot",
-      "predicted": "tomato/early_blight",
+      "true": "tomato/bacterial_spot",
+      "predicted": "tomato/septoria_leaf_spot",
       "count": 2
-    },
-    {
-      "true": "tomato/late_blight",
-      "predicted": "tomato/early_blight",
-      "count": 2
-    },
-    {
-      "true": "tomato/yellow_leaf_curl_virus",
-      "predicted": "tomato/mosaic_virus",
-      "count": 2
-    },
-    {
-      "true": "potato/early_blight",
-      "predicted": "tomato/early_blight",
-      "count": 2
-    },
-    {
-      "true": "tomato/early_blight",
-      "predicted": "tomato/leaf_mold",
-      "count": 1
     },
     {
       "true": "tomato/early_blight",
@@ -138,28 +113,28 @@
       "count": 1
     },
     {
+      "true": "tomato/septoria_leaf_spot",
+      "predicted": "tomato/early_blight",
+      "count": 1
+    },
+    {
       "true": "tomato/bacterial_spot",
       "predicted": "tomato/leaf_mold",
       "count": 1
     },
     {
       "true": "tomato/late_blight",
-      "predicted": "potato/late_blight",
+      "predicted": "tomato/early_blight",
       "count": 1
     },
     {
-      "true": "tomato/mosaic_virus",
-      "predicted": "tomato/leaf_mold",
+      "true": "potato/early_blight",
+      "predicted": "tomato/early_blight",
       "count": 1
     },
     {
-      "true": "tomato/leaf_mold",
-      "predicted": "tomato/mosaic_virus",
-      "count": 1
-    },
-    {
-      "true": "tomato/healthy",
-      "predicted": "tomato/mosaic_virus",
+      "true": "potato/late_blight",
+      "predicted": "potato/early_blight",
       "count": 1
     }
   ]

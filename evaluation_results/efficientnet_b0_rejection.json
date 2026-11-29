@@ -1,11 +1,11 @@
 {
   "backbone": "efficientnet_b0",
   "tag": "",
-  "target_tpr": 0.95,
-  "calibration_percentile": 97.375,
+  "target_tpr": 0.9,
+  "calibration_percentile": 94.514,
   "thresholds": {
-    "mahalanobis": 2042.4415625962529,
-    "energy": -5.08210563659668
+    "mahalanobis": 1696.141157565258,
+    "energy": -6.242503643035889
   },
   "gate_val_macro_f1": 0.9889,
   "exposure_species": [
@@ -24,37 +24,37 @@
     "Raspberry"
   ],
   "in_distribution": {
-    "val_accept_rate": 0.95,
-    "test_accept_rate": 0.9452
+    "val_accept_rate": 0.9001,
+    "test_accept_rate": 0.8972
   },
   "ood_sets": {
     "unsupported_lab_heldout": {
       "n": 5171,
-      "false_accept_rate": 0.1762,
+      "false_accept_rate": 0.0957,
       "rejected_by_gate_alone": 0.6627,
-      "rejected_by_mahalanobis_alone": 0.0957,
-      "rejected_by_energy_alone": 0.2851
+      "rejected_by_mahalanobis_alone": 0.1582,
+      "rejected_by_energy_alone": 0.4904
     },
     "unsupported_field": {
       "n": 1291,
-      "false_accept_rate": 0.079,
+      "false_accept_rate": 0.024,
       "rejected_by_gate_alone": 0.3803,
-      "rejected_by_mahalanobis_alone": 0.7188,
-      "rejected_by_energy_alone": 0.5236
+      "rejected_by_mahalanobis_alone": 0.8335,
+      "rejected_by_energy_alone": 0.6406
     },
     "non_plant_objects": {
       "n": 1500,
       "false_accept_rate": 0.0,
       "rejected_by_gate_alone": 0.1947,
       "rejected_by_mahalanobis_alone": 1.0,
-      "rejected_by_energy_alone": 0.5693
+      "rejected_by_energy_alone": 0.6947
     },
     "unsupported_lab_exposure": {
       "n": 7200,
       "false_accept_rate": 0.0006,
       "rejected_by_gate_alone": 0.9993,
-      "rejected_by_mahalanobis_alone": 0.2265,
-      "rejected_by_energy_alone": 0.029
+      "rejected_by_mahalanobis_alone": 0.3085,
+      "rejected_by_energy_alone": 0.064
     }
   }
 }

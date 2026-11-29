@@ -1,11 +1,11 @@
 {
   "backbone": "efficientnet_b0",
   "tag": "finetuned",
-  "target_tpr": 0.95,
-  "calibration_percentile": 97.375,
+  "target_tpr": 0.9,
+  "calibration_percentile": 94.455,
   "thresholds": {
-    "mahalanobis": 2301.641886059695,
-    "energy": -8.34349536895752
+    "mahalanobis": 1983.903013889406,
+    "energy": -7.772575378417969
   },
   "gate_val_macro_f1": 0.9915,
   "exposure_species": [
@@ -24,37 +24,37 @@
     "Raspberry"
   ],
   "in_distribution": {
-    "val_accept_rate": 0.95,
-    "test_accept_rate": 0.9469
+    "val_accept_rate": 0.9001,
+    "test_accept_rate": 0.8915
   },
   "ood_sets": {
     "unsupported_lab_heldout": {
       "n": 5171,
-      "false_accept_rate": 0.1038,
-      "rejected_by_gate_alone": 0.7097,
-      "rejected_by_mahalanobis_alone": 0.2655,
-      "rejected_by_energy_alone": 0.3891
+      "false_accept_rate": 0.0433,
+      "rejected_by_gate_alone": 0.7082,
+      "rejected_by_mahalanobis_alone": 0.5349,
+      "rejected_by_energy_alone": 0.6003
     },
     "unsupported_field": {
       "n": 1291,
-      "false_accept_rate": 0.1139,
-      "rejected_by_gate_alone": 0.3315,
-      "rejected_by_mahalanobis_alone": 0.7204,
-      "rejected_by_energy_alone": 0.5941
+      "false_accept_rate": 0.0728,
+      "rejected_by_gate_alone": 0.3447,
+      "rejected_by_mahalanobis_alone": 0.8311,
+      "rejected_by_energy_alone": 0.7103
     },
     "non_plant_objects": {
       "n": 1500,
-      "false_accept_rate": 0.0047,
-      "rejected_by_gate_alone": 0.2533,
-      "rejected_by_mahalanobis_alone": 0.9727,
-      "rejected_by_energy_alone": 0.7267
+      "false_accept_rate": 0.0007,
+      "rejected_by_gate_alone": 0.2907,
+      "rejected_by_mahalanobis_alone": 0.9933,
+      "rejected_by_energy_alone": 0.856
     },
     "unsupported_lab_exposure": {
       "n": 7200,
-      "false_accept_rate": 0.0004,
-      "rejected_by_gate_alone": 0.9993,
-      "rejected_by_mahalanobis_alone": 0.3875,
-      "rejected_by_energy_alone": 0.0362
+      "false_accept_rate": 0.0003,
+      "rejected_by_gate_alone": 0.9992,
+      "rejected_by_mahalanobis_alone": 0.5376,
+      "rejected_by_energy_alone": 0.0864
     }
   }
 }
