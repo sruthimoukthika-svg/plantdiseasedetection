@@ -242,9 +242,9 @@ export default async function AboutPage() {
         <h2 className="text-xl font-semibold tracking-tight">Known limitations</h2>
         <ul className="mt-3 space-y-2.5">
           {[
-            "Built for close-up photographs of a single leaf. On casual in-the-wild photographs it declines to answer most of the time, and is only about 25% accurate even with rejection disabled.",
+            "Built for close-up photographs of a single leaf. On casual in-the-wild photographs it declines to answer most of the time, and fewer than one in four such uploads gets a correct answer even at best.",
             "Much weaker on real-world field photographs than on laboratory images — see the split above.",
-            "Rejecting leaf species it was never trained to reject is the weakest part of the system. Random objects are turned away reliably; an unfamiliar plant species is not.",
+            "Rejecting plants it was never trained to reject is the weakest part of the system. Random objects are turned away reliably; an unfamiliar plant is not.",
             "Only tomato, potato and grape are supported. Every other plant should be rejected, and sometimes will not be.",
             "Some classes rest on very little data. Any class flagged with low support has an accuracy figure too uncertain to rely on.",
             "The model sees a single leaf in isolation. It cannot weigh the whole plant, growing conditions, climate or history — all of which a real diagnosis depends on.",

@@ -13,91 +13,118 @@ checkpoint.
 
 ## Measured performance
 
-On 4,956 held-out test images, never used for training or model selection:
+Two trained variants are in the repository, measured on the identical
+5,105-image held-out test split, never used for training or model selection:
 
-| Metric | Value |
-|---|---|
-| End-to-end accuracy (22 classes) | **94.57%** |
-| End-to-end macro F1 | 92.74% |
-| Species identification accuracy | 99.35% |
-| Inference | 15.9 ms mean, batch 1, CPU |
+| | frozen baseline | fine-tuned |
+|---|---|---|
+| End-to-end accuracy (22 classes) | **92.13%** | 91.44% |
+| End-to-end macro F1 | **90.77%** | 88.17% |
+| Species identification accuracy | 98.73% | **99.20%** |
+| Inference, batch 1, CPU | 24.0 ms | 23.1 ms |
+
+The frozen variant trains linear heads on cached ImageNet embeddings; the
+fine-tuned variant trains the backbone and heads end to end on real-world
+imagery. Which one the API serves is set by `PDAI_MODEL_TAG` (see below).
+**The baseline is the default.**
 
 ### The headline number is misleading on its own
 
-Most training data is standardised laboratory imagery. Real field photographs
-are much harder:
+Most training data is standardised laboratory imagery. Real photographs are
+much harder, and the gap is far larger than the headline suggests:
 
-| Image source | End-to-end accuracy |
-|---|---|
-| PlantVillage (laboratory) | 96.60% |
-| Potato PLD | 99.00% |
-| **Tomato-Village (real field photos)** | **79.80%** |
+| Image source | n | frozen baseline | fine-tuned |
+|---|---|---|---|
+| PlantVillage (laboratory) | 3,646 | **95.94%** | 94.54% |
+| Potato PLD (laboratory) | 633 | 97.47% | **98.10%** |
+| Tomato-Village (field photos) | 673 | 79.49% | **79.94%** |
+| **PlantDoc (in-the-wild photos)** | 153 | 34.64% | **40.52%** |
 
-If you photograph a leaf outdoors on a phone, **79.8% predicts your experience,
-not 94.6%**. The site states this on its About page rather than advertising the
-higher figure.
+If you photograph a leaf outdoors on a phone, the bottom two rows predict your
+experience, not the headline. The site states this on its About page rather
+than advertising the higher figure.
+
+The in-the-wild difference between variants, +5.9 points on 153 images, is
+**not statistically significant** (z 1.06, p 0.29). Do not read it as a
+reliable gain.
 
 ### Tested on photographs from the open internet
 
-The figures above are measured on the same datasets the model trained on.
-PlantDoc is a set of internet-scraped photographs of the same three crops,
-never used for training, calibration or model selection. It is the closest
-thing here to what a user with a phone will actually get.
+PlantDoc is internet-scraped photography of the same three crops. Its *test*
+split is never in the training corpus and is the closest thing here to what a
+user with a phone will get. The full production pipeline runs, rejection
+included, so these are end-to-end user-experience numbers.
 
-| | Value |
-|---|---|
-| Images tested | 1,099 |
-| Given any prediction at all (coverage) | **1.9%** |
-| Correct, of those predicted | 38.1% |
-| **Correct overall (useful rate)** | **0.7%** |
-| Accuracy with rejection disabled entirely | **24.6%** |
+| 105 PlantDoc test images | frozen baseline | fine-tuned |
+|---|---|---|
+| Given any prediction at all (coverage) | 16.19% | **34.29%** |
+| Correct, of those predicted | 47.06% | **63.89%** |
+| **Correct overall (useful rate)** | **7.62%** | **21.90%** |
 
-**On casual in-the-wild photographs this system mostly declines to answer.**
-That is deliberate, and the alternative is worse. Sweeping the rejection
-threshold:
+The useful-rate difference here *is* significant (z 2.98, p 0.003). Note that
+coverage and accuracy-given-covered rose together, which a threshold change
+alone cannot produce — the fine-tuned features separate real-world photographs
+of supported crops from everything else better, rather than merely accepting
+more.
 
-| val accept rate | PlantDoc coverage | useful rate | non-plant false-accept |
-|---|---|---|---|
-| 0.90 (shipped) | 1.9% | 0.7% | **0.0%** |
-| 0.99 | 24.8% | 7.0% | 10.7% |
-| 1.00 (rejection off) | 84.4% | 21.8% | **79.6%** |
-
-Loosening buys usefulness up to ~22% while causing **four in five random
-photographs to be labelled a plant disease**. The binding constraint is the
-classifier, not the threshold: even with rejection off, in-the-wild accuracy
-is 24.6%. Closing that gap needs real-world training data and backbone
-fine-tuning, not threshold changes.
-
-The practical consequence: **this works on close-up photographs of a single
-leaf filling the frame against a plain background.** The scanner page says so
-before you upload.
+**On casual in-the-wild photographs this system still mostly declines to
+answer.** Four in five such uploads get no usable answer even from the better
+variant. That is deliberate, and loosening the threshold is not a fix: see the
+frontier below.
 
 ### Rejection of unsupported images
 
-Measured false-accept rate (lower is better), at the shipped operating point:
+False-accept rate at the shipped operating point (accept ~90% of genuine
+supported leaves). Lower is better.
 
-| Category | False-accept |
-|---|---|
-| Random non-plant photographs (people, animals, buildings, food, objects, vehicles) | **0.00%** |
-| Unsupported species, field photographs | 0.62% |
-| **Unsupported leaf species never seen in training** | **6.56%** |
+| Category | n | frozen baseline | fine-tuned |
+|---|---|---|---|
+| Random non-plant photographs | 1,500 | **0.00%** | 0.07% |
+| Unsupported plants, field photographs | 1,291 | **2.40%** | 7.28% |
+| Unsupported leaf species never seen in training | 5,171 | 9.57% | **4.33%** |
 
-Rejecting unfamiliar *leaf species* is the weakest part of the system. Random
-objects are turned away reliably; an unfamiliar plant is not always.
+The two variants are not ordered: fine-tuning halved false accepts on
+unfamiliar lab species and tripled them on unsupported plants photographed in
+the field. Training on field and in-the-wild imagery made the model
+comfortable with that domain generally, supported species or not.
 
-The operating point is tuned to accept ~90% of genuine supported leaves. The
-full curve is in `evaluation_results/efficientnet_b0_rejection_operating_points.json`:
+### Choosing an operating point honestly
 
-| Target accept rate | Unseen-species false-accept |
-|---|---|
-| 0.80 | 1.95% |
-| 0.90 | **6.56%** ← shipped |
-| 0.95 | 12.59% |
-| 0.99 | 27.44% |
+Comparing variants at the same accept rate lets one buy usefulness with false
+accepts. `training/sweep_operating_points.py` sweeps 81 calibration
+percentiles per variant and reports what a user gets at **equal safety**,
+budgeting against unsupported field plants — the realistic failure mode, since
+a user photographs a real plant. Every row is measured; nothing is
+interpolated.
 
-0.90 was chosen deliberately: halving the false-accept rate is worth turning
-away 5% more genuine leaves. The cost is uneven — `tomato/early_blight`, the
-weakest class, is accepted only ~80% of the time.
+| Field false-accept budget | baseline useful | fine-tuned useful | accept rate base / ft |
+|---|---|---|---|
+| 1.0% | **6/105** | 4/105 | 0.856 / 0.662 |
+| 2.4% (shipped) | 8/105 | 9/105 | 0.891 / 0.756 |
+| 4.0% | 8/105 | **15/105** | 0.918 / 0.843 |
+| 8.0% | 12/105 | **23/105** | 0.944 / 0.909 |
+| 15% | 21/105 | **34/105** | 0.971 / 0.961 |
+
+At the shipped budget the variants are level. From 4% upward the fine-tuned
+model roughly doubles useful in-the-wild predictions, but at equal safety it
+turns away more genuine uploads. **Neither variant dominates on all three of
+safety, acceptance and usefulness**, so the choice is a risk-tolerance
+decision, not a measurement one. The full curves are in
+`evaluation_results/operating_point_frontier.json`.
+
+The practical consequence, either way: **this works on close-up photographs of
+a single leaf filling the frame.** The scanner page says so before you upload.
+
+### Serving a variant
+
+```bash
+PDAI_MODEL_TAG=          # frozen baseline (default)
+PDAI_MODEL_TAG=finetuned # end-to-end fine-tuned
+```
+
+`/api/model-info` reports which variant is loaded and reads its metrics from
+that variant's own evaluation artefacts, so the API never advertises numbers
+belonging to weights it is not running.
 
 ---
 
@@ -295,9 +322,17 @@ cd frontend && node scripts/e2e-smoke.js   # 18 functional checks
 
 ## Limitations
 
-- **Declines to answer on most in-the-wild photographs** (1.9% coverage on PlantDoc), and is only ~24.6% accurate on them even with rejection disabled. Built for close-up single-leaf shots.
-- Substantially weaker on field photographs than laboratory images (79.8% vs 96.6%).
-- Rejecting leaf species never seen in training is the weakest component (6.56% false-accept).
+- **Declines to answer on most in-the-wild photographs.** Coverage on PlantDoc's
+  held-out test split is 16% (baseline) or 34% (fine-tuned); useful rate is 7.6%
+  or 21.9%. Built for close-up single-leaf shots.
+- In-the-wild classification accuracy is 34.6% (baseline) / 40.5% (fine-tuned)
+  with rejection disabled, so the gap is the classifier, not the threshold.
+  Fine-tuning on real-world imagery narrowed it; it did not close it.
+- Substantially weaker on field photographs than laboratory images (79.5% vs 95.9%).
+- Rejecting plants never seen in training is the weakest component: 9.57%
+  false-accept on unfamiliar lab species (baseline) and 7.28% on unsupported
+  field plants (fine-tuned). The two variants fail differently; neither is
+  uniformly safer.
 - Only tomato, potato and grape are supported.
 - `tomato/potassium_deficiency` has 11 test images; its per-class score is not statistically meaningful.
 - Confidence scores are uncalibrated and read optimistically. Confidence is the
