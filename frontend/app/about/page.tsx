@@ -29,6 +29,7 @@ export default async function AboutPage() {
   const src = meas.per_source_dataset ?? {};
   const rej = m?.rejection ?? {};
   const far = rej.false_accept_rate_by_set ?? {};
+  const wild = m?.in_the_wild_benchmark ?? {};
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
@@ -137,6 +138,49 @@ export default async function AboutPage() {
 
       <section className="mt-10">
         <h2 className="text-xl font-semibold tracking-tight">
+          Tested on photographs from the open internet
+        </h2>
+        <p className="mt-2.5 text-[15px] leading-relaxed text-ink-muted">
+          The figures above come from the same datasets the model was trained
+          on. The harder question is what happens on photographs it has never
+          seen anything like. PlantDoc is a set of internet-scraped photos of
+          these same three crops — real backgrounds, hands in frame, whole
+          plants, uneven light. It was never used for training, calibration or
+          model selection.
+        </p>
+        <div className="mt-5 rounded-2xl border border-warn-200 bg-warn-50 p-5">
+          <h3 className="font-semibold text-warn-700">
+            On in-the-wild photographs, this system mostly declines to answer
+          </h3>
+          <dl className="mt-4 space-y-2">
+            {[
+              ["Images tested", wild.n_images ?? "—"],
+              ["Given any prediction at all", pct(wild.coverage)],
+              ["Correct, of those predicted", pct(wild.accuracy_given_covered)],
+              ["Correct overall", pct(wild.useful_rate)],
+              ["Accuracy if rejection were switched off", pct(wild.accuracy_with_rejection_disabled)],
+            ].map(([k, v]) => (
+              <div key={String(k)} className="flex items-baseline justify-between gap-4 border-b border-warn-200 pb-2 last:border-0">
+                <dt className="text-[14px] text-warn-700">{k}</dt>
+                <dd className="text-[15px] font-semibold tabular-nums text-warn-700">{String(v)}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3.5 text-[14px] leading-relaxed text-warn-700">
+            {wild.interpretation ??
+              "The system is built for close-up photographs of a single leaf."}
+          </p>
+          <p className="mt-3 text-[14px] leading-relaxed text-warn-700">
+            We chose to keep it this way. Turning rejection off would let it
+            answer most of the time, but it would be wrong three times in four
+            and would also label four in five random photographs as a plant
+            disease. Declining to answer is the more useful failure.
+          </p>
+        </div>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="text-xl font-semibold tracking-tight">
           How unsupported images are rejected
         </h2>
         <p className="mt-2.5 text-[15px] leading-relaxed text-ink-muted">
@@ -198,6 +242,7 @@ export default async function AboutPage() {
         <h2 className="text-xl font-semibold tracking-tight">Known limitations</h2>
         <ul className="mt-3 space-y-2.5">
           {[
+            "Built for close-up photographs of a single leaf. On casual in-the-wild photographs it declines to answer most of the time, and is only about 25% accurate even with rejection disabled.",
             "Much weaker on real-world field photographs than on laboratory images — see the split above.",
             "Rejecting leaf species it was never trained to reject is the weakest part of the system. Random objects are turned away reliably; an unfamiliar plant species is not.",
             "Only tomato, potato and grape are supported. Every other plant should be rejected, and sometimes will not be.",

@@ -37,6 +37,41 @@ If you photograph a leaf outdoors on a phone, **79.8% predicts your experience,
 not 94.6%**. The site states this on its About page rather than advertising the
 higher figure.
 
+### Tested on photographs from the open internet
+
+The figures above are measured on the same datasets the model trained on.
+PlantDoc is a set of internet-scraped photographs of the same three crops,
+never used for training, calibration or model selection. It is the closest
+thing here to what a user with a phone will actually get.
+
+| | Value |
+|---|---|
+| Images tested | 1,099 |
+| Given any prediction at all (coverage) | **1.9%** |
+| Correct, of those predicted | 38.1% |
+| **Correct overall (useful rate)** | **0.7%** |
+| Accuracy with rejection disabled entirely | **24.6%** |
+
+**On casual in-the-wild photographs this system mostly declines to answer.**
+That is deliberate, and the alternative is worse. Sweeping the rejection
+threshold:
+
+| val accept rate | PlantDoc coverage | useful rate | non-plant false-accept |
+|---|---|---|---|
+| 0.90 (shipped) | 1.9% | 0.7% | **0.0%** |
+| 0.99 | 24.8% | 7.0% | 10.7% |
+| 1.00 (rejection off) | 84.4% | 21.8% | **79.6%** |
+
+Loosening buys usefulness up to ~22% while causing **four in five random
+photographs to be labelled a plant disease**. The binding constraint is the
+classifier, not the threshold: even with rejection off, in-the-wild accuracy
+is 24.6%. Closing that gap needs real-world training data and backbone
+fine-tuning, not threshold changes.
+
+The practical consequence: **this works on close-up photographs of a single
+leaf filling the frame against a plain background.** The scanner page says so
+before you upload.
+
 ### Rejection of unsupported images
 
 Measured false-accept rate (lower is better), at the shipped operating point:
@@ -235,8 +270,32 @@ backgrounds: 1,725 hash candidates reduced to 115 real duplicates, rejecting
 
 ---
 
+## Accessibility
+
+Audited with axe-core (WCAG 2.0/2.1 A and AA, plus best-practice rules)
+across all four pages and both scanner states — accepted result and the
+enlarge modal. **0 violations.**
+
+```bash
+cd frontend && node scripts/a11y-audit.js
+```
+
+Verified beyond what axe can check: Escape closes the enlarge dialog, focus
+moves into it on open and returns to the opening control on close, Tab is
+contained while it is open, scan results are announced through a polite live
+region, the skip link works, every control is keyboard reachable in a sensible
+order, and `prefers-reduced-motion` disables all animation.
+
+Two contrast defects were found and fixed: the muted text colour was 2.85:1
+(below the 4.5:1 minimum) and the homepage step numbers were 2.92:1.
+
+```bash
+cd frontend && node scripts/e2e-smoke.js   # 18 functional checks
+```
+
 ## Limitations
 
+- **Declines to answer on most in-the-wild photographs** (1.9% coverage on PlantDoc), and is only ~24.6% accurate on them even with rejection disabled. Built for close-up single-leaf shots.
 - Substantially weaker on field photographs than laboratory images (79.8% vs 96.6%).
 - Rejecting leaf species never seen in training is the weakest component (6.56% false-accept).
 - Only tomato, potato and grape are supported.

@@ -133,7 +133,7 @@ export default function Home() {
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {STEPS.map((s) => (
             <div key={s.n} className="rounded-2xl border border-leaf-100 bg-surface p-5 shadow-card">
-              <span className="text-[12px] font-semibold tabular-nums text-leaf-400">
+              <span className="text-[12px] font-semibold tabular-nums text-leaf-600">
                 {s.n}
               </span>
               <h3 className="mt-2 font-semibold tracking-tight">{s.title}</h3>

@@ -9,7 +9,9 @@ const config: Config = {
       colors: {
         canvas: "#FAFAF8",
         surface: "#FFFFFF",
-        ink: { DEFAULT: "#1A2420", muted: "#5B6B64", faint: "#8A9992" },
+        // faint was #8A9992 at 2.85:1 on the canvas - below WCAG AA.
+        // #5F7168 gives 4.96 on canvas, 5.19 on surface, 4.79 on leaf-50.
+        ink: { DEFAULT: "#1A2420", muted: "#5B6B64", faint: "#5F7168" },
         leaf: {
           50: "#F2F7F4",
           100: "#E3EFE8",

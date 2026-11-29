@@ -32,6 +32,35 @@ export default function ScannerPage() {
   const [fileError, setFileError] = useState<string | null>(null);
   const [zoom, setZoom] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const zoomOpenerRef = useRef<HTMLElement | null>(null);
+
+  // Dialog keyboard contract: Escape closes it, focus moves into it on open
+  // and returns to the control that opened it on close, and Tab cannot
+  // escape it while open.
+  useEffect(() => {
+    if (!zoom) return;
+    zoomOpenerRef.current = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setZoom(false);
+      } else if (e.key === "Tab") {
+        // only one focusable element in the dialog, so keep focus on it
+        e.preventDefault();
+        closeRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+      zoomOpenerRef.current?.focus();
+    };
+  }, [zoom]);
 
   useEffect(() => {
     if (!file) {
@@ -129,7 +158,24 @@ export default function ScannerPage() {
         the plant, and predicts its condition.
       </p>
 
-      <Disclaimer className="mt-6">
+      <div className="mt-6 rounded-xl border border-leaf-200 bg-leaf-50 p-4">
+        <p className="text-[13px] font-medium text-leaf-800">
+          What works best
+        </p>
+        <p className="mt-1.5 text-[13px] leading-relaxed text-ink-muted">
+          A close-up of <strong className="font-medium text-ink">one leaf</strong>,
+          filling most of the frame, against a plain background, in even light.
+          The model was trained almost entirely on photographs like that. Wide
+          shots of a whole plant, busy backgrounds or several leaves at once are
+          usually declined rather than guessed at —{" "}
+          <a href="/about" className="text-leaf-700 underline underline-offset-2">
+            the About page explains why
+          </a>
+          .
+        </p>
+      </div>
+
+      <Disclaimer className="mt-4">
         <strong className="font-semibold">IMPORTANT:</strong> This scanner only
         supports tomato, potato and grape leaf images represented in its training
         datasets. Do not upload photographs of people, animals, unrelated objects
@@ -336,13 +382,15 @@ export default function ScannerPage() {
             src={preview}
             alt="Enlarged view of the leaf you uploaded"
             className="max-h-[88vh] max-w-full rounded-xl"
+            onClick={(e) => e.stopPropagation()}
           />
           <button
+            ref={closeRef}
             type="button"
             onClick={() => setZoom(false)}
             className="mt-4 rounded-lg bg-surface px-4 py-2 text-sm font-medium"
           >
-            Close
+            Close (Esc)
           </button>
         </div>
       )}
@@ -391,7 +439,7 @@ function Results({
 
   const r = result;
   return (
-    <section className="mt-6 animate-fade-up" aria-label="Result">
+    <section className="mt-6 animate-fade-up" aria-label="Result" role="status" aria-live="polite">
       <div className="grid gap-5 sm:grid-cols-[200px_1fr]">
         <div>
           {preview && (

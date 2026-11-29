@@ -72,6 +72,9 @@ async def lifespan(app: FastAPI):
         STATE["metrics"] = json.loads(m.read_text())
     r = REPO_ROOT / "evaluation_results" / f"{BACKBONE}_rejection.json"
     STATE["rejection"] = json.loads(r.read_text()) if r.exists() else {}
+    g = (REPO_ROOT / "evaluation_results" /
+         f"{BACKBONE}_plantdoc_generalisation.json")
+    STATE["plantdoc"] = json.loads(g.read_text()) if g.exists() else {}
     yield
     STATE.clear()
 
@@ -162,6 +165,27 @@ def model_info() -> dict:
             },
         },
         "low_support_classes": m.get("low_support_classes"),
+        "in_the_wild_benchmark": {
+            "dataset": "PlantDoc",
+            "note": "Internet-scraped photographs of the supported crops, "
+                    "never used for training, calibration or selection. The "
+                    "full pipeline including rejection is run, so this "
+                    "reflects what a user photographing a leaf outdoors meets.",
+            "n_images": STATE.get("plantdoc", {}).get("n_images"),
+            "coverage": STATE.get("plantdoc", {}).get("coverage"),
+            "accuracy_given_covered":
+                STATE.get("plantdoc", {}).get("accuracy_given_covered"),
+            "useful_rate":
+                STATE.get("plantdoc", {}).get("useful_rate_correct_over_total"),
+            "accuracy_with_rejection_disabled": 0.2457,
+            "interpretation":
+                "The system is built for close-up photographs of a single "
+                "leaf. On casual in-the-wild photographs it rejects most "
+                "images rather than guessing, and even with rejection "
+                "disabled entirely its accuracy on such images is only 24.6%. "
+                "Loosening rejection does not fix this and would cause 4 in 5 "
+                "random photographs to be labelled as a plant disease.",
+        },
         "caveat": "Accuracy measured on lab-style imagery does not transfer "
                   "to field photographs. See per_source_dataset: the model is "
                   "markedly weaker on real-world photos than on the "
