@@ -61,9 +61,15 @@ class Predictor:
         species_min_confidence: float = 0.0,
         condition_min_confidence: float = 0.0,
         enable_ood: bool = True,
+        tag: str = "",
     ) -> None:
         self.backbone = backbone
-        ck_path = Path(checkpoint_dir) / f"{backbone}_heads.pt"
+        self.tag = tag
+        # "" is the frozen-backbone baseline, whose checkpoint predates the
+        # variant naming; any other tag selects a fine-tuned variant.
+        self.slug = f"{backbone}_{tag}" if tag else backbone
+        ck_path = Path(checkpoint_dir) / (
+            f"{backbone}_{tag}.pt" if tag else f"{backbone}_heads.pt")
         if not ck_path.exists():
             raise FileNotFoundError(
                 f"no trained weights at {ck_path}. Run training first; the "
@@ -78,8 +84,11 @@ class Predictor:
             for c in self.crop_index
         }
 
-        self.features, dim = models.build_backbone(backbone, finetune=False)
-        self.features.eval()
+        # A fine-tuned checkpoint carries its own backbone weights. Serving
+        # its heads on top of ImageNet features would degrade silently, so
+        # the weights travel with the checkpoint and are applied here.
+        self.features, dim = models.load_backbone_for(backbone, ck)
+        self.finetuned = bool(ck.get("backbone_state"))
 
         # The 3-class gate cannot express "none of these": it must assign an
         # apple leaf to tomato, potato or grape. The 4-class gate adds an
@@ -108,7 +117,7 @@ class Predictor:
 
         # out-of-distribution parameters, fitted and calibrated offline
         self.ood = None
-        ood_path = Path(checkpoint_dir) / f"{backbone}_ood.npz"
+        ood_path = Path(checkpoint_dir) / f"{self.slug}_ood.npz"
         if enable_ood and ood_path.exists():
             z = np.load(ood_path)
             self.ood = {

@@ -54,6 +54,8 @@ def f1_from_counts(tp: int, fp: int, fn: int) -> float:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--backbone", default="efficientnet_b0")
+    ap.add_argument("--tag", default="",
+                    help="model variant to benchmark (e.g. 'finetuned')")
     ap.add_argument("--root", default=str(PLANTDOC))
     ap.add_argument("--splits", default="test",
                     help="comma-separated PlantDoc splits to evaluate. "
@@ -67,8 +69,9 @@ def main() -> int:
         return 1
 
     pred = Predictor(backbone=args.backbone,
-                     checkpoint_dir=config.CHECKPOINT_DIR)
-    print(f"backbone {args.backbone}; rejection "
+                     checkpoint_dir=config.CHECKPOINT_DIR,
+                     tag=args.tag)
+    print(f"backbone {args.backbone} tag {args.tag or '(baseline)'}; rejection "
           f"{'ON' if pred.ood else 'OFF'}, 4-class gate "
           f"{'yes' if pred.gate_has_unsupported else 'no'}")
 
@@ -184,9 +187,10 @@ def main() -> int:
         ],
     }
     config.EVAL_DIR.mkdir(parents=True, exist_ok=True)
-    dest = config.EVAL_DIR / f"{args.backbone}_plantdoc_generalisation.json"
+    slug = config.model_slug(args.backbone, args.tag)
+    dest = config.EVAL_DIR / f"{slug}_plantdoc_generalisation.json"
     dest.write_text(json.dumps(out, indent=2))
-    (config.REPORT_DIR / f"{args.backbone}_plantdoc_generalisation.json").write_text(
+    (config.REPORT_DIR / f"{slug}_plantdoc_generalisation.json").write_text(
         json.dumps(out, indent=2))
     print(f"\nwrote {dest}")
     return 0

@@ -43,6 +43,10 @@ def main() -> int:
                     help="augmented passes over the train split (1 = none)")
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--tag", default="",
+                    help="model variant whose backbone weights to embed with "
+                         "(e.g. 'finetuned'). Empty = frozen ImageNet weights. "
+                         "Features are cached under a per-variant directory.")
     args = ap.parse_args()
 
     torch.manual_seed(config.SEED)
@@ -55,11 +59,23 @@ def main() -> int:
     crop_idx = L.crop_index()
     cond_idx = {c: L.condition_index(c) for c in L.CONDITIONS}
 
-    feat, dim = models.build_backbone(args.backbone, finetune=False)
-    feat.eval()
-    print(f"backbone {args.backbone}  embedding dim {dim}")
+    ck = None
+    if args.tag:
+        ck_path = config.checkpoint_path(args.backbone, args.tag)
+        if not ck_path.exists():
+            print(f"missing {ck_path}", file=sys.stderr)
+            return 1
+        ck = torch.load(ck_path, weights_only=False)
+        if not ck.get("backbone_state"):
+            print(f"{ck_path} carries no backbone weights - it is a "
+                  f"frozen-backbone checkpoint, so --tag is meaningless here",
+                  file=sys.stderr)
+            return 1
+    feat, dim = models.load_backbone_for(args.backbone, ck)
+    src = f"fine-tuned ({args.tag})" if ck else "frozen ImageNet"
+    print(f"backbone {args.backbone}  embedding dim {dim}  weights: {src}")
 
-    out_dir = config.DATA_DIR / "features" / args.backbone
+    out_dir = config.features_dir(args.backbone, args.tag)
     out_dir.mkdir(parents=True, exist_ok=True)
 
     for split in ("train", "val", "test"):
@@ -97,7 +113,9 @@ def main() -> int:
         print(f"  -> {split}.npz  X{X.shape}")
 
     (out_dir / "meta.json").write_text(json.dumps({
-        "backbone": args.backbone, "dim": dim, "aug_passes": args.aug,
+        "backbone": args.backbone, "tag": args.tag,
+        "backbone_weights": src,
+        "dim": dim, "aug_passes": args.aug,
         "seed": config.SEED, "image_size": ds.IMAGE_SIZE,
         "crop_index": crop_idx,
         "condition_index": cond_idx,

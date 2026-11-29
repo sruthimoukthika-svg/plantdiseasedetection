@@ -65,12 +65,15 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--backbone", default="mobilenet_v3_small",
                     choices=list(models.BACKBONES))
+    ap.add_argument("--tag", default="",
+                    help="model variant to evaluate (e.g. 'finetuned'). "
+                         "Empty = the frozen-backbone baseline.")
     args = ap.parse_args()
     torch.set_num_threads(4)
 
-    ckpt_path = config.CHECKPOINT_DIR / f"{args.backbone}_heads.pt"
+    ckpt_path = config.checkpoint_path(args.backbone, args.tag)
     if not ckpt_path.exists():
-        print(f"missing {ckpt_path} - run train_model.py first", file=sys.stderr)
+        print(f"missing {ckpt_path} - run training first", file=sys.stderr)
         return 1
     ck = torch.load(ckpt_path, weights_only=False)
     dim = ck["dim"]
@@ -78,7 +81,11 @@ def main() -> int:
     cond_idx = ck["condition_index"]
     inv_crop = {v: k for k, v in crop_idx.items()}
 
-    feat_dir = config.DATA_DIR / "features" / args.backbone
+    feat_dir = config.features_dir(args.backbone, args.tag)
+    if not (feat_dir / "test.npz").exists():
+        print(f"missing {feat_dir}/test.npz - run extract_features.py "
+              f"--tag {args.tag or '(none)'} first", file=sys.stderr)
+        return 1
     d = np.load(feat_dir / "test.npz")
     X, y_crop, y_cond = d["X"], d["crop"], d["cond"]
     print(f"test set: {X.shape[0]} images (never seen in training or selection)")
@@ -97,7 +104,8 @@ def main() -> int:
     with torch.no_grad():
         crop_pred = gate(Xt).argmax(1).numpy()
 
-    out: dict = {"backbone": args.backbone, "test_n": int(len(X)), "stages": {}}
+    out: dict = {"backbone": args.backbone, "tag": args.tag,
+                 "test_n": int(len(X)), "stages": {}}
 
     # --- species gate -----------------------------------------------------
     crop_names = [inv_crop[i] for i in range(len(crop_idx))]
@@ -196,9 +204,8 @@ def main() -> int:
     prepared = config.DATA_DIR / "prepared"
     rows = [r for r in ds.load_manifest(prepared / "manifest.csv")
             if r.split == "test"][:200]
-    feat, _ = models.build_backbone(args.backbone, finetune=False)
-    feat.eval()
-    tf = ds.eval_transform()
+    feat, _ = models.load_backbone_for(args.backbone, ck)
+    tf = ds.eval_transform(ck.get("image_size", ds.IMAGE_SIZE))
     times = []
     with torch.no_grad():
         for r in rows:
@@ -220,7 +227,8 @@ def main() -> int:
           f"p95 {np.percentile(times_a, 95):.1f} ms (batch 1, CPU)")
 
     config.EVAL_DIR.mkdir(parents=True, exist_ok=True)
-    dest = config.EVAL_DIR / f"{args.backbone}_test_metrics.json"
+    dest = (config.EVAL_DIR
+            / f"{config.model_slug(args.backbone, args.tag)}_test_metrics.json")
     dest.write_text(json.dumps(out, indent=2))
     print(f"\nwrote {dest}")
     return 0

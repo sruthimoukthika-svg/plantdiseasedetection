@@ -30,6 +30,12 @@ from backend.services.predictor import Predictor  # noqa: E402
 
 # ----------------------------------------------------------------- settings
 BACKBONE = os.getenv("PDAI_BACKBONE", "efficientnet_b0")
+# Which trained variant to serve. "" is the frozen-backbone baseline;
+# "finetuned" serves the end-to-end fine-tuned checkpoint. Evaluation
+# artefacts are read under the same slug, so the metrics the API reports
+# always describe the weights it is actually running.
+MODEL_TAG = os.getenv("PDAI_MODEL_TAG", "").strip()
+MODEL_SLUG = f"{BACKBONE}_{MODEL_TAG}" if MODEL_TAG else BACKBONE
 MODEL_DIR = Path(os.getenv("PDAI_MODEL_DIR", REPO_ROOT / "checkpoints"))
 MAX_UPLOAD_BYTES = int(os.getenv("PDAI_MAX_UPLOAD_BYTES", 10 * 1024 * 1024))
 # Both localhost and 127.0.0.1 are in the default: they are DIFFERENT origins
@@ -63,17 +69,18 @@ async def lifespan(app: FastAPI):
         checkpoint_dir=MODEL_DIR,
         species_min_confidence=SPECIES_MIN,
         condition_min_confidence=CONDITION_MIN,
+        tag=MODEL_TAG,
     )
     STATE["load_seconds"] = round(time.time() - t0, 2)
     # metrics are read from the evaluation artefacts, never hard-coded
     STATE["metrics"] = {}
-    m = REPO_ROOT / "evaluation_results" / f"{BACKBONE}_test_metrics.json"
+    m = REPO_ROOT / "evaluation_results" / f"{MODEL_SLUG}_test_metrics.json"
     if m.exists():
         STATE["metrics"] = json.loads(m.read_text())
-    r = REPO_ROOT / "evaluation_results" / f"{BACKBONE}_rejection.json"
+    r = REPO_ROOT / "evaluation_results" / f"{MODEL_SLUG}_rejection.json"
     STATE["rejection"] = json.loads(r.read_text()) if r.exists() else {}
     g = (REPO_ROOT / "evaluation_results" /
-         f"{BACKBONE}_plantdoc_generalisation.json")
+         f"{MODEL_SLUG}_plantdoc_generalisation.json")
     STATE["plantdoc"] = json.loads(g.read_text()) if g.exists() else {}
     yield
     STATE.clear()
@@ -142,8 +149,13 @@ def model_info() -> dict:
     e2e = stages.get("end_to_end", {})
     return {
         "backbone": BACKBONE,
-        "architecture": "frozen ImageNet backbone; species gate plus "
-                        "per-crop condition heads",
+        "variant": MODEL_TAG or "frozen-backbone baseline",
+        "architecture": (
+            "end-to-end fine-tuned backbone; species gate plus per-crop "
+            "condition heads"
+            if STATE["predictor"].finetuned else
+            "frozen ImageNet backbone; species gate plus per-crop "
+            "condition heads"),
         "image_size": 224,
         "test_set_size": m.get("test_n"),
         "measured": {

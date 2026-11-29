@@ -43,14 +43,14 @@ import models  # noqa: E402
 UNSUPPORTED = "unsupported"
 
 
-def embed_dir(root: Path, backbone: str, cache: Path, batch: int = 64) -> np.ndarray:
+def embed_dir(root: Path, backbone: str, cache: Path, batch: int = 64,
+              checkpoint: dict | None = None) -> np.ndarray:
     if cache.exists():
         return np.load(cache)["X"]
     paths = sorted(p for p in root.rglob("*.jpg"))
     if not paths:
         return np.zeros((0, 1), dtype=np.float32)
-    feat, _ = models.build_backbone(backbone, finetune=False)
-    feat.eval()
+    feat, _ = models.load_backbone_for(backbone, checkpoint)
     tf = ds.eval_transform()
     out = []
     t0 = time.time()
@@ -75,6 +75,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--backbone", default="efficientnet_b0",
                     choices=list(models.BACKBONES))
+    ap.add_argument("--tag", default="",
+                    help="model variant to fit rejection for "
+                         "(e.g. 'finetuned')")
     ap.add_argument("--target-tpr", type=float, default=0.95)
     ap.add_argument("--epochs", type=int, default=300)
     ap.add_argument("--lr", type=float, default=3e-3)
@@ -83,8 +86,8 @@ def main() -> int:
     torch.manual_seed(config.SEED)
     np.random.seed(config.SEED)
 
-    feat_dir = config.DATA_DIR / "features" / args.backbone
-    ck_path = config.CHECKPOINT_DIR / f"{args.backbone}_heads.pt"
+    feat_dir = config.features_dir(args.backbone, args.tag)
+    ck_path = config.checkpoint_path(args.backbone, args.tag)
     ck = torch.load(ck_path, weights_only=False)
     crop_idx = dict(ck["crop_index"])
     cond_idx = ck["condition_index"]
@@ -98,14 +101,15 @@ def main() -> int:
     te = np.load(feat_dir / "test.npz")
 
     ood_root = config.DATA_DIR / "ood"
-    cache_root = config.DATA_DIR / "features" / args.backbone / "ood"
+    cache_root = feat_dir / "ood"
     print("embedding OOD sets ...")
     sets = {}
     for name in ("unsupported_lab_exposure", "unsupported_lab_heldout",
                  "unsupported_field", "non_plant_objects"):
         d = ood_root / name
         if d.exists():
-            sets[name] = embed_dir(d, args.backbone, cache_root / f"{name}.npz")
+            sets[name] = embed_dir(d, args.backbone, cache_root / f"{name}.npz",
+                                   checkpoint=ck)
             print(f"  {name:28s} {sets[name].shape}")
 
     Xexp = sets.get("unsupported_lab_exposure")
@@ -209,6 +213,7 @@ def main() -> int:
     pt, mt, et = signals(te["X"])
     res = {
         "backbone": args.backbone,
+        "tag": args.tag,
         "target_tpr": args.target_tpr,
         "calibration_percentile": round(hi, 3),
         "thresholds": {"mahalanobis": thr_m, "energy": thr_e},
@@ -240,14 +245,15 @@ def main() -> int:
     ck["state"]["species_gate4"] = gate4.state_dict()
     ck["unsupported_class_index"] = unsup_id
     torch.save(ck, ck_path)
+    slug = config.model_slug(args.backbone, args.tag)
     np.savez_compressed(
-        config.CHECKPOINT_DIR / f"{args.backbone}_ood.npz",
+        config.CHECKPOINT_DIR / f"{slug}_ood.npz",
         means=means, precision=prec,
         thr_mahalanobis=np.array([thr_m]), thr_energy=np.array([thr_e]),
     )
-    dest = config.EVAL_DIR / f"{args.backbone}_rejection.json"
+    dest = config.EVAL_DIR / f"{slug}_rejection.json"
     dest.write_text(json.dumps(res, indent=2))
-    (config.REPORT_DIR / f"{args.backbone}_rejection.json").write_text(
+    (config.REPORT_DIR / f"{slug}_rejection.json").write_text(
         json.dumps(res, indent=2))
     print(f"\nwrote {dest}")
     return 0

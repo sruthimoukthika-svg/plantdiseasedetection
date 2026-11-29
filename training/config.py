@@ -119,3 +119,23 @@ CONDITION_KINDS = {
     "deficiency": "nutrient deficiency",
     "healthy": "no condition detected",
 }
+
+
+# --- model variants ---------------------------------------------------------
+# A "tag" names a trained variant of a backbone. The empty tag is the frozen
+# baseline, whose checkpoint is historically "{backbone}_heads.pt"; any other
+# tag (e.g. "finetuned") gets "{backbone}_{tag}.pt". Feature caches, OOD
+# parameters and evaluation artefacts are all keyed on the same slug, so two
+# variants of one backbone never overwrite each other's results.
+
+def model_slug(backbone: str, tag: str = "") -> str:
+    return f"{backbone}_{tag}" if tag else backbone
+
+
+def checkpoint_path(backbone: str, tag: str = "") -> Path:
+    name = f"{backbone}_{tag}.pt" if tag else f"{backbone}_heads.pt"
+    return CHECKPOINT_DIR / name
+
+
+def features_dir(backbone: str, tag: str = "") -> Path:
+    return DATA_DIR / "features" / model_slug(backbone, tag)

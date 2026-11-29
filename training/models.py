@@ -100,3 +100,25 @@ class HierarchicalClassifier(nn.Module):
 
     def trainable_parameters(self):
         return [p for p in self.parameters() if p.requires_grad]
+
+
+def load_backbone_for(backbone: str, checkpoint: dict | None = None):
+    """Build a frozen feature extractor, applying fine-tuned weights if the
+    checkpoint carries them.
+
+    Every stage downstream of training - feature caching, evaluation, OOD
+    fitting, the API - must embed images with the SAME backbone weights the
+    heads were trained against. Routing all of them through this one function
+    is what stops a fine-tuned head from being served stale ImageNet features,
+    which would fail silently rather than loudly.
+    """
+    feat, dim = build_backbone(backbone, finetune=False)
+    if checkpoint is not None and checkpoint.get("backbone_state"):
+        missing, unexpected = feat.load_state_dict(
+            checkpoint["backbone_state"], strict=False)
+        if missing or unexpected:
+            raise RuntimeError(
+                f"backbone weights in checkpoint do not match {backbone}: "
+                f"{len(missing)} missing, {len(unexpected)} unexpected keys")
+    feat.eval()
+    return feat, dim
