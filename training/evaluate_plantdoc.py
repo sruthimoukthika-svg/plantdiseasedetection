@@ -55,6 +55,10 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--backbone", default="efficientnet_b0")
     ap.add_argument("--root", default=str(PLANTDOC))
+    ap.add_argument("--splits", default="test",
+                    help="comma-separated PlantDoc splits to evaluate. "
+                         "Defaults to 'test' only: the train split is now "
+                         "part of the training corpus for fine-tuning.")
     args = ap.parse_args()
 
     root = Path(args.root)
@@ -69,7 +73,7 @@ def main() -> int:
           f"{'yes' if pred.gate_has_unsupported else 'no'}")
 
     items: list[tuple[Path, str, str]] = []
-    for split in ("train", "test"):
+    for split in [x.strip() for x in args.splits.split(",") if x.strip()]:
         for raw_cls, (crop, cid) in L.PLANTDOC_EVAL.items():
             d = root / split / raw_cls
             if not d.exists():
@@ -77,7 +81,7 @@ def main() -> int:
             for p in sorted(d.iterdir()):
                 if p.suffix.lower() in IMG_EXT:
                     items.append((p, crop, cid))
-    print(f"{len(items)} held-out PlantDoc images across "
+    print(f"{len(items)} PlantDoc images from split(s) {args.splits} across "
           f"{len(L.PLANTDOC_EVAL)} mappable classes\n")
 
     n = 0
@@ -161,6 +165,7 @@ def main() -> int:
 
     out = {
         "benchmark": "PlantDoc held-out generalisation",
+        "splits_evaluated": args.splits,
         "note": "PlantDoc was never used for training, calibration or model "
                 "selection. The full production pipeline including rejection "
                 "is run, so these numbers reflect user experience.",

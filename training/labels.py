@@ -112,8 +112,18 @@ RAW_TO_CANONICAL: dict[tuple[str, str], tuple[str, str]] = {
     ("potato_pld", "Healthy"):      ("potato", "healthy"),
 }
 
+# PlantDoc's TRAIN split is used for training from the fine-tuning stage
+# onwards: the frozen-feature model scored 24.6% on in-the-wild photographs
+# even with rejection disabled, and no threshold change fixes that - it needs
+# real-world images in the training set. PlantDoc's TEST split is NEVER
+# trained on and remains the held-out in-the-wild benchmark.
+def _register_plantdoc_train() -> None:
+    for raw, (crop, cid) in PLANTDOC_EVAL.items():
+        RAW_TO_CANONICAL[("plantdoc_train", raw)] = (crop, cid)
+
+
 # ------------------------------------------------------------------------
-# Evaluation-only mappings. These datasets are NEVER used for training.
+# Evaluation-only mappings. PlantDoc's TEST split is never trained on.
 # ------------------------------------------------------------------------
 # PlantDoc: real-world images. Only the supported crops are mapped.
 PLANTDOC_EVAL: dict[str, tuple[str, str]] = {
@@ -147,6 +157,9 @@ AGML_POTATO_UNMAPPABLE = {
     "Pest": "no PlantVillage potato equivalent",
     "Nematode": "no equivalent; only 68 images",
 }
+
+
+_register_plantdoc_train()
 
 
 def crop_index() -> dict[str, int]:

@@ -209,6 +209,32 @@ def collect_tomato_village(limit: int | None) -> list[Item]:
     return out
 
 
+def collect_plantdoc_train(limit: int | None) -> list[Item]:
+    """PlantDoc TRAIN split only. The test split is the held-out in-the-wild
+    benchmark and must never appear here."""
+    base = Path("/home/user/datasets_raw/plantdoc_images/train")
+    out: list[Item] = []
+    if not base.exists():
+        print(f"  WARNING: {base} missing - PlantDoc train skipped",
+              file=sys.stderr)
+        return out
+    per: Counter = Counter()
+    for d in sorted(base.iterdir()):
+        if not d.is_dir():
+            continue
+        raw = d.name
+        if L.resolve("plantdoc_train", raw) is None:
+            continue
+        for p in sorted(d.iterdir()):
+            if p.suffix.lower() not in IMG_EXT:
+                continue
+            if limit and per[raw] >= limit:
+                continue
+            per[raw] += 1
+            out.append(Item("plantdoc_train", raw, str(p)))
+    return out
+
+
 def read_bytes(item: Item, zips: dict[str, zipfile.ZipFile]) -> bytes | None:
     try:
         if item.source in zips:
@@ -297,8 +323,10 @@ def main() -> int:
     pld, z2 = collect_potato_pld(args.limit_per_class)
     zips["potato_pld"] = z2
     tv = collect_tomato_village(args.limit_per_class)
-    items = pv + pld + tv
-    print(f"  plantvillage {len(pv)}  potato_pld {len(pld)}  tomato_village {len(tv)}")
+    pdoc = collect_plantdoc_train(args.limit_per_class)
+    items = pv + pld + tv + pdoc
+    print(f"  plantvillage {len(pv)}  potato_pld {len(pld)}  "
+          f"tomato_village {len(tv)}  plantdoc_train {len(pdoc)}")
 
     for it in items:
         crop, cond = L.resolve(it.source, it.raw_label)

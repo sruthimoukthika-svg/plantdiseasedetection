@@ -80,6 +80,13 @@ DATASETS = {
                             "sources == PlantVillage grape count exactly); 1,344 "
                             "source images appear in both its train and test dirs",
     },
+    "plantdoc_train": {
+        "source": "github",
+        "ref": "https://github.com/pratikkayal/PlantDoc-Dataset",
+        "root_on_disk": "/home/user/datasets_raw/plantdoc_images/train",
+        "role": "real-world training data, added for fine-tuning; "
+                "PlantDoc's test split is never trained on",
+    },
     "plantdoc": {
         "source": "github",
         "ref": "https://github.com/pratikkayal/PlantDoc-Dataset",
