@@ -1,0 +1,2061 @@
+{
+  "note": "Every row measured, nothing interpolated. PlantDoc figures are its own test split, never in the training corpus. A budget falling between two measured rows is answered by the safer of them.",
+  "plantdoc_split": "test",
+  "equal_field_safety": [
+    {
+      "field_far_budget": 0.01,
+      "baseline": {
+        "useful": 6,
+        "n": 105,
+        "val_accept_rate": 0.8564,
+        "percentile": 92.0
+      },
+      "finetuned": {
+        "useful": 4,
+        "n": 105,
+        "val_accept_rate": 0.6621,
+        "percentile": 79.0
+      }
+    },
+    {
+      "field_far_budget": 0.02,
+      "baseline": {
+        "useful": 8,
+        "n": 105,
+        "val_accept_rate": 0.8913,
+        "percentile": 94.0
+      },
+      "finetuned": {
+        "useful": 9,
+        "n": 105,
+        "val_accept_rate": 0.7487,
+        "percentile": 85.0
+      }
+    },
+    {
+      "field_far_budget": 0.024,
+      "baseline": {
+        "useful": 8,
+        "n": 105,
+        "val_accept_rate": 0.8913,
+        "percentile": 94.0
+      },
+      "finetuned": {
+        "useful": 9,
+        "n": 105,
+        "val_accept_rate": 0.7555,
+        "percentile": 85.5
+      }
+    },
+    {
+      "field_far_budget": 0.04,
+      "baseline": {
+        "useful": 8,
+        "n": 105,
+        "val_accept_rate": 0.9177,
+        "percentile": 95.5
+      },
+      "finetuned": {
+        "useful": 15,
+        "n": 105,
+        "val_accept_rate": 0.8427,
+        "percentile": 91.0
+      }
+    },
+    {
+      "field_far_budget": 0.08,
+      "baseline": {
+        "useful": 12,
+        "n": 105,
+        "val_accept_rate": 0.9436,
+        "percentile": 97.0
+      },
+      "finetuned": {
+        "useful": 23,
+        "n": 105,
+        "val_accept_rate": 0.9089,
+        "percentile": 95.0
+      }
+    },
+    {
+      "field_far_budget": 0.15,
+      "baseline": {
+        "useful": 21,
+        "n": 105,
+        "val_accept_rate": 0.9714,
+        "percentile": 98.5
+      },
+      "finetuned": {
+        "useful": 34,
+        "n": 105,
+        "val_accept_rate": 0.9608,
+        "percentile": 98.0
+      }
+    },
+    {
+      "field_far_budget": 0.25,
+      "baseline": {
+        "useful": 30,
+        "n": 105,
+        "val_accept_rate": 0.9806,
+        "percentile": 99.0
+      },
+      "finetuned": {
+        "useful": 39,
+        "n": 105,
+        "val_accept_rate": 0.979,
+        "percentile": 99.0
+      }
+    }
+  ],
+  "curves": {
+    "frozen_baseline": [
+      {
+        "percentile": 60.0,
+        "val_accept_rate": 0.3759,
+        "far": {
+          "unsupported_lab_heldout": 0.0002,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 60.5,
+        "val_accept_rate": 0.382,
+        "far": {
+          "unsupported_lab_heldout": 0.0002,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 61.0,
+        "val_accept_rate": 0.3873,
+        "far": {
+          "unsupported_lab_heldout": 0.0002,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 61.5,
+        "val_accept_rate": 0.3947,
+        "far": {
+          "unsupported_lab_heldout": 0.0002,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 62.0,
+        "val_accept_rate": 0.4012,
+        "far": {
+          "unsupported_lab_heldout": 0.0004,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 62.5,
+        "val_accept_rate": 0.408,
+        "far": {
+          "unsupported_lab_heldout": 0.0004,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 63.0,
+        "val_accept_rate": 0.4143,
+        "far": {
+          "unsupported_lab_heldout": 0.0004,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 63.5,
+        "val_accept_rate": 0.4206,
+        "far": {
+          "unsupported_lab_heldout": 0.0004,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 64.0,
+        "val_accept_rate": 0.4262,
+        "far": {
+          "unsupported_lab_heldout": 0.0006,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 64.5,
+        "val_accept_rate": 0.4329,
+        "far": {
+          "unsupported_lab_heldout": 0.0006,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 65.0,
+        "val_accept_rate": 0.4398,
+        "far": {
+          "unsupported_lab_heldout": 0.0006,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 65.5,
+        "val_accept_rate": 0.4472,
+        "far": {
+          "unsupported_lab_heldout": 0.0006,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 66.0,
+        "val_accept_rate": 0.4535,
+        "far": {
+          "unsupported_lab_heldout": 0.0006,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 66.5,
+        "val_accept_rate": 0.4609,
+        "far": {
+          "unsupported_lab_heldout": 0.0006,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 67.0,
+        "val_accept_rate": 0.468,
+        "far": {
+          "unsupported_lab_heldout": 0.0006,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 67.5,
+        "val_accept_rate": 0.4754,
+        "far": {
+          "unsupported_lab_heldout": 0.0006,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 68.0,
+        "val_accept_rate": 0.4817,
+        "far": {
+          "unsupported_lab_heldout": 0.0006,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 68.5,
+        "val_accept_rate": 0.4897,
+        "far": {
+          "unsupported_lab_heldout": 0.0006,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 69.0,
+        "val_accept_rate": 0.496,
+        "far": {
+          "unsupported_lab_heldout": 0.0006,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 69.5,
+        "val_accept_rate": 0.5023,
+        "far": {
+          "unsupported_lab_heldout": 0.0008,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 70.0,
+        "val_accept_rate": 0.5091,
+        "far": {
+          "unsupported_lab_heldout": 0.001,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 70.5,
+        "val_accept_rate": 0.5162,
+        "far": {
+          "unsupported_lab_heldout": 0.001,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 71.0,
+        "val_accept_rate": 0.523,
+        "far": {
+          "unsupported_lab_heldout": 0.001,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 71.5,
+        "val_accept_rate": 0.5312,
+        "far": {
+          "unsupported_lab_heldout": 0.0012,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 72.0,
+        "val_accept_rate": 0.5381,
+        "far": {
+          "unsupported_lab_heldout": 0.0017,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 72.5,
+        "val_accept_rate": 0.5455,
+        "far": {
+          "unsupported_lab_heldout": 0.0019,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 73.0,
+        "val_accept_rate": 0.5526,
+        "far": {
+          "unsupported_lab_heldout": 0.0019,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 73.5,
+        "val_accept_rate": 0.56,
+        "far": {
+          "unsupported_lab_heldout": 0.0019,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 74.0,
+        "val_accept_rate": 0.5677,
+        "far": {
+          "unsupported_lab_heldout": 0.0021,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 74.5,
+        "val_accept_rate": 0.5757,
+        "far": {
+          "unsupported_lab_heldout": 0.0023,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 75.0,
+        "val_accept_rate": 0.5826,
+        "far": {
+          "unsupported_lab_heldout": 0.0027,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 75.5,
+        "val_accept_rate": 0.5906,
+        "far": {
+          "unsupported_lab_heldout": 0.0031,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 76.0,
+        "val_accept_rate": 0.5986,
+        "far": {
+          "unsupported_lab_heldout": 0.0035,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 76.5,
+        "val_accept_rate": 0.6049,
+        "far": {
+          "unsupported_lab_heldout": 0.0037,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 77.0,
+        "val_accept_rate": 0.6121,
+        "far": {
+          "unsupported_lab_heldout": 0.0041,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 0,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 77.5,
+        "val_accept_rate": 0.6186,
+        "far": {
+          "unsupported_lab_heldout": 0.0046,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 1,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 78.0,
+        "val_accept_rate": 0.6274,
+        "far": {
+          "unsupported_lab_heldout": 0.0048,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 1,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 78.5,
+        "val_accept_rate": 0.6351,
+        "far": {
+          "unsupported_lab_heldout": 0.0052,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 1,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 79.0,
+        "val_accept_rate": 0.6429,
+        "far": {
+          "unsupported_lab_heldout": 0.0058,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 1,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 79.5,
+        "val_accept_rate": 0.6503,
+        "far": {
+          "unsupported_lab_heldout": 0.0062,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 1,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 80.0,
+        "val_accept_rate": 0.6588,
+        "far": {
+          "unsupported_lab_heldout": 0.0062,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 1,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 80.5,
+        "val_accept_rate": 0.6672,
+        "far": {
+          "unsupported_lab_heldout": 0.0072,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 1,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 81.0,
+        "val_accept_rate": 0.6742,
+        "far": {
+          "unsupported_lab_heldout": 0.0073,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 1,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 81.5,
+        "val_accept_rate": 0.6823,
+        "far": {
+          "unsupported_lab_heldout": 0.0089,
+          "unsupported_field": 0.0,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 2,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 82.0,
+        "val_accept_rate": 0.6913,
+        "far": {
+          "unsupported_lab_heldout": 0.0095,
+          "unsupported_field": 0.0008,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 2,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 82.5,
+        "val_accept_rate": 0.6987,
+        "far": {
+          "unsupported_lab_heldout": 0.0099,
+          "unsupported_field": 0.0015,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 2,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 83.0,
+        "val_accept_rate": 0.707,
+        "far": {
+          "unsupported_lab_heldout": 0.0108,
+          "unsupported_field": 0.0015,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 2,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 83.5,
+        "val_accept_rate": 0.7138,
+        "far": {
+          "unsupported_lab_heldout": 0.0124,
+          "unsupported_field": 0.0015,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 2,
+        "plantdoc_useful": 0,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 84.0,
+        "val_accept_rate": 0.7222,
+        "far": {
+          "unsupported_lab_heldout": 0.0128,
+          "unsupported_field": 0.0015,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 3,
+        "plantdoc_useful": 1,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 84.5,
+        "val_accept_rate": 0.7309,
+        "far": {
+          "unsupported_lab_heldout": 0.0141,
+          "unsupported_field": 0.0023,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 3,
+        "plantdoc_useful": 1,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 85.0,
+        "val_accept_rate": 0.7393,
+        "far": {
+          "unsupported_lab_heldout": 0.0161,
+          "unsupported_field": 0.0023,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 3,
+        "plantdoc_useful": 1,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 85.5,
+        "val_accept_rate": 0.7471,
+        "far": {
+          "unsupported_lab_heldout": 0.0176,
+          "unsupported_field": 0.0023,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 4,
+        "plantdoc_useful": 2,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 86.0,
+        "val_accept_rate": 0.7555,
+        "far": {
+          "unsupported_lab_heldout": 0.0197,
+          "unsupported_field": 0.0023,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 4,
+        "plantdoc_useful": 2,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 86.5,
+        "val_accept_rate": 0.764,
+        "far": {
+          "unsupported_lab_heldout": 0.023,
+          "unsupported_field": 0.0039,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 5,
+        "plantdoc_useful": 2,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 87.0,
+        "val_accept_rate": 0.7728,
+        "far": {
+          "unsupported_lab_heldout": 0.0249,
+          "unsupported_field": 0.0039,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 5,
+        "plantdoc_useful": 2,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 87.5,
+        "val_accept_rate": 0.7814,
+        "far": {
+          "unsupported_lab_heldout": 0.0263,
+          "unsupported_field": 0.0039,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 5,
+        "plantdoc_useful": 2,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 88.0,
+        "val_accept_rate": 0.7888,
+        "far": {
+          "unsupported_lab_heldout": 0.0288,
+          "unsupported_field": 0.0039,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 5,
+        "plantdoc_useful": 2,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 88.5,
+        "val_accept_rate": 0.7973,
+        "far": {
+          "unsupported_lab_heldout": 0.0336,
+          "unsupported_field": 0.0054,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 5,
+        "plantdoc_useful": 2,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 89.0,
+        "val_accept_rate": 0.8057,
+        "far": {
+          "unsupported_lab_heldout": 0.0354,
+          "unsupported_field": 0.0054,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 6,
+        "plantdoc_useful": 3,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 89.5,
+        "val_accept_rate": 0.8143,
+        "far": {
+          "unsupported_lab_heldout": 0.0395,
+          "unsupported_field": 0.0062,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 6,
+        "plantdoc_useful": 3,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 90.0,
+        "val_accept_rate": 0.8227,
+        "far": {
+          "unsupported_lab_heldout": 0.0439,
+          "unsupported_field": 0.007,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 6,
+        "plantdoc_useful": 3,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 90.5,
+        "val_accept_rate": 0.8315,
+        "far": {
+          "unsupported_lab_heldout": 0.0474,
+          "unsupported_field": 0.007,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 8,
+        "plantdoc_useful": 5,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 91.0,
+        "val_accept_rate": 0.8398,
+        "far": {
+          "unsupported_lab_heldout": 0.0516,
+          "unsupported_field": 0.007,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 9,
+        "plantdoc_useful": 5,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 91.5,
+        "val_accept_rate": 0.8488,
+        "far": {
+          "unsupported_lab_heldout": 0.0576,
+          "unsupported_field": 0.0093,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 10,
+        "plantdoc_useful": 6,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 92.0,
+        "val_accept_rate": 0.8564,
+        "far": {
+          "unsupported_lab_heldout": 0.0627,
+          "unsupported_field": 0.0093,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 10,
+        "plantdoc_useful": 6,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 92.5,
+        "val_accept_rate": 0.865,
+        "far": {
+          "unsupported_lab_heldout": 0.0669,
+          "unsupported_field": 0.0108,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 11,
+        "plantdoc_useful": 6,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 93.0,
+        "val_accept_rate": 0.8735,
+        "far": {
+          "unsupported_lab_heldout": 0.0739,
+          "unsupported_field": 0.0132,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 13,
+        "plantdoc_useful": 7,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 93.5,
+        "val_accept_rate": 0.8823,
+        "far": {
+          "unsupported_lab_heldout": 0.0789,
+          "unsupported_field": 0.0163,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 14,
+        "plantdoc_useful": 8,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 94.0,
+        "val_accept_rate": 0.8913,
+        "far": {
+          "unsupported_lab_heldout": 0.0884,
+          "unsupported_field": 0.0194,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 15,
+        "plantdoc_useful": 8,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 94.5,
+        "val_accept_rate": 0.8999,
+        "far": {
+          "unsupported_lab_heldout": 0.0953,
+          "unsupported_field": 0.024,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 17,
+        "plantdoc_useful": 8,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 95.0,
+        "val_accept_rate": 0.9081,
+        "far": {
+          "unsupported_lab_heldout": 0.1052,
+          "unsupported_field": 0.0287,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 19,
+        "plantdoc_useful": 8,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 95.5,
+        "val_accept_rate": 0.9177,
+        "far": {
+          "unsupported_lab_heldout": 0.1166,
+          "unsupported_field": 0.031,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 19,
+        "plantdoc_useful": 8,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 96.0,
+        "val_accept_rate": 0.9262,
+        "far": {
+          "unsupported_lab_heldout": 0.1356,
+          "unsupported_field": 0.0403,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 21,
+        "plantdoc_useful": 9,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 96.5,
+        "val_accept_rate": 0.9354,
+        "far": {
+          "unsupported_lab_heldout": 0.1472,
+          "unsupported_field": 0.0511,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 25,
+        "plantdoc_useful": 11,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 97.0,
+        "val_accept_rate": 0.9436,
+        "far": {
+          "unsupported_lab_heldout": 0.1634,
+          "unsupported_field": 0.0635,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 29,
+        "plantdoc_useful": 12,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 97.5,
+        "val_accept_rate": 0.9526,
+        "far": {
+          "unsupported_lab_heldout": 0.1812,
+          "unsupported_field": 0.0813,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 33,
+        "plantdoc_useful": 15,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 98.0,
+        "val_accept_rate": 0.9622,
+        "far": {
+          "unsupported_lab_heldout": 0.2077,
+          "unsupported_field": 0.1131,
+          "non_plant_objects": 0.0007
+        },
+        "plantdoc_covered": 39,
+        "plantdoc_useful": 18,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 98.5,
+        "val_accept_rate": 0.9714,
+        "far": {
+          "unsupported_lab_heldout": 0.2359,
+          "unsupported_field": 0.1371,
+          "non_plant_objects": 0.0007
+        },
+        "plantdoc_covered": 48,
+        "plantdoc_useful": 21,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 99.0,
+        "val_accept_rate": 0.9806,
+        "far": {
+          "unsupported_lab_heldout": 0.2632,
+          "unsupported_field": 0.206,
+          "non_plant_objects": 0.0007
+        },
+        "plantdoc_covered": 64,
+        "plantdoc_useful": 30,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 99.5,
+        "val_accept_rate": 0.9898,
+        "far": {
+          "unsupported_lab_heldout": 0.2961,
+          "unsupported_field": 0.3114,
+          "non_plant_objects": 0.0073
+        },
+        "plantdoc_covered": 77,
+        "plantdoc_useful": 36,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 100.0,
+        "val_accept_rate": 0.9978,
+        "far": {
+          "unsupported_lab_heldout": 0.3361,
+          "unsupported_field": 0.5802,
+          "non_plant_objects": 0.1947
+        },
+        "plantdoc_covered": 100,
+        "plantdoc_useful": 46,
+        "plantdoc_n": 105
+      }
+    ],
+    "finetuned": [
+      {
+        "percentile": 60.0,
+        "val_accept_rate": 0.4129,
+        "far": {
+          "unsupported_lab_heldout": 0.0,
+          "unsupported_field": 0.0008,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 2,
+        "plantdoc_useful": 2,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 60.5,
+        "val_accept_rate": 0.4192,
+        "far": {
+          "unsupported_lab_heldout": 0.0,
+          "unsupported_field": 0.0008,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 2,
+        "plantdoc_useful": 2,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 61.0,
+        "val_accept_rate": 0.4247,
+        "far": {
+          "unsupported_lab_heldout": 0.0,
+          "unsupported_field": 0.0008,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 2,
+        "plantdoc_useful": 2,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 61.5,
+        "val_accept_rate": 0.4313,
+        "far": {
+          "unsupported_lab_heldout": 0.0,
+          "unsupported_field": 0.0008,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 2,
+        "plantdoc_useful": 2,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 62.0,
+        "val_accept_rate": 0.4384,
+        "far": {
+          "unsupported_lab_heldout": 0.0,
+          "unsupported_field": 0.0008,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 2,
+        "plantdoc_useful": 2,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 62.5,
+        "val_accept_rate": 0.4451,
+        "far": {
+          "unsupported_lab_heldout": 0.0,
+          "unsupported_field": 0.0008,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 2,
+        "plantdoc_useful": 2,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 63.0,
+        "val_accept_rate": 0.4513,
+        "far": {
+          "unsupported_lab_heldout": 0.0,
+          "unsupported_field": 0.0008,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 2,
+        "plantdoc_useful": 2,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 63.5,
+        "val_accept_rate": 0.458,
+        "far": {
+          "unsupported_lab_heldout": 0.0,
+          "unsupported_field": 0.0008,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 2,
+        "plantdoc_useful": 2,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 64.0,
+        "val_accept_rate": 0.4656,
+        "far": {
+          "unsupported_lab_heldout": 0.0002,
+          "unsupported_field": 0.0008,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 2,
+        "plantdoc_useful": 2,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 64.5,
+        "val_accept_rate": 0.4721,
+        "far": {
+          "unsupported_lab_heldout": 0.0002,
+          "unsupported_field": 0.0008,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 3,
+        "plantdoc_useful": 3,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 65.0,
+        "val_accept_rate": 0.4766,
+        "far": {
+          "unsupported_lab_heldout": 0.0002,
+          "unsupported_field": 0.0015,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 4,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 65.5,
+        "val_accept_rate": 0.4836,
+        "far": {
+          "unsupported_lab_heldout": 0.0002,
+          "unsupported_field": 0.0015,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 4,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 66.0,
+        "val_accept_rate": 0.4897,
+        "far": {
+          "unsupported_lab_heldout": 0.0002,
+          "unsupported_field": 0.0015,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 4,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 66.5,
+        "val_accept_rate": 0.4968,
+        "far": {
+          "unsupported_lab_heldout": 0.0002,
+          "unsupported_field": 0.0015,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 4,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 67.0,
+        "val_accept_rate": 0.5023,
+        "far": {
+          "unsupported_lab_heldout": 0.0002,
+          "unsupported_field": 0.0015,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 4,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 67.5,
+        "val_accept_rate": 0.5095,
+        "far": {
+          "unsupported_lab_heldout": 0.0002,
+          "unsupported_field": 0.0015,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 4,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 68.0,
+        "val_accept_rate": 0.516,
+        "far": {
+          "unsupported_lab_heldout": 0.0004,
+          "unsupported_field": 0.0015,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 4,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 68.5,
+        "val_accept_rate": 0.522,
+        "far": {
+          "unsupported_lab_heldout": 0.0004,
+          "unsupported_field": 0.0015,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 4,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 69.0,
+        "val_accept_rate": 0.5285,
+        "far": {
+          "unsupported_lab_heldout": 0.0004,
+          "unsupported_field": 0.0015,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 4,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 69.5,
+        "val_accept_rate": 0.5348,
+        "far": {
+          "unsupported_lab_heldout": 0.0004,
+          "unsupported_field": 0.0015,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 4,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 70.0,
+        "val_accept_rate": 0.5422,
+        "far": {
+          "unsupported_lab_heldout": 0.0004,
+          "unsupported_field": 0.0015,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 4,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 70.5,
+        "val_accept_rate": 0.5489,
+        "far": {
+          "unsupported_lab_heldout": 0.0004,
+          "unsupported_field": 0.0023,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 4,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 71.0,
+        "val_accept_rate": 0.5557,
+        "far": {
+          "unsupported_lab_heldout": 0.0004,
+          "unsupported_field": 0.0023,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 4,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 71.5,
+        "val_accept_rate": 0.5624,
+        "far": {
+          "unsupported_lab_heldout": 0.0006,
+          "unsupported_field": 0.0023,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 4,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 72.0,
+        "val_accept_rate": 0.5685,
+        "far": {
+          "unsupported_lab_heldout": 0.0006,
+          "unsupported_field": 0.0023,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 4,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 72.5,
+        "val_accept_rate": 0.5743,
+        "far": {
+          "unsupported_lab_heldout": 0.0006,
+          "unsupported_field": 0.0023,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 4,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 73.0,
+        "val_accept_rate": 0.581,
+        "far": {
+          "unsupported_lab_heldout": 0.0006,
+          "unsupported_field": 0.0031,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 4,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 73.5,
+        "val_accept_rate": 0.5867,
+        "far": {
+          "unsupported_lab_heldout": 0.0006,
+          "unsupported_field": 0.0039,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 4,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 74.0,
+        "val_accept_rate": 0.5935,
+        "far": {
+          "unsupported_lab_heldout": 0.0008,
+          "unsupported_field": 0.0039,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 4,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 74.5,
+        "val_accept_rate": 0.6004,
+        "far": {
+          "unsupported_lab_heldout": 0.0014,
+          "unsupported_field": 0.0039,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 4,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 75.0,
+        "val_accept_rate": 0.6076,
+        "far": {
+          "unsupported_lab_heldout": 0.0014,
+          "unsupported_field": 0.0046,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 4,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 75.5,
+        "val_accept_rate": 0.6133,
+        "far": {
+          "unsupported_lab_heldout": 0.0014,
+          "unsupported_field": 0.0054,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 4,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 76.0,
+        "val_accept_rate": 0.6202,
+        "far": {
+          "unsupported_lab_heldout": 0.0014,
+          "unsupported_field": 0.0054,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 5,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 76.5,
+        "val_accept_rate": 0.6276,
+        "far": {
+          "unsupported_lab_heldout": 0.0015,
+          "unsupported_field": 0.0054,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 5,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 77.0,
+        "val_accept_rate": 0.6349,
+        "far": {
+          "unsupported_lab_heldout": 0.0017,
+          "unsupported_field": 0.007,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 5,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 77.5,
+        "val_accept_rate": 0.6419,
+        "far": {
+          "unsupported_lab_heldout": 0.0017,
+          "unsupported_field": 0.007,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 5,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 78.0,
+        "val_accept_rate": 0.6488,
+        "far": {
+          "unsupported_lab_heldout": 0.0017,
+          "unsupported_field": 0.0077,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 5,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 78.5,
+        "val_accept_rate": 0.6548,
+        "far": {
+          "unsupported_lab_heldout": 0.0017,
+          "unsupported_field": 0.0077,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 5,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 79.0,
+        "val_accept_rate": 0.6621,
+        "far": {
+          "unsupported_lab_heldout": 0.0017,
+          "unsupported_field": 0.0093,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 6,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 79.5,
+        "val_accept_rate": 0.6695,
+        "far": {
+          "unsupported_lab_heldout": 0.0019,
+          "unsupported_field": 0.0101,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 6,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 80.0,
+        "val_accept_rate": 0.677,
+        "far": {
+          "unsupported_lab_heldout": 0.0023,
+          "unsupported_field": 0.0108,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 7,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 80.5,
+        "val_accept_rate": 0.6833,
+        "far": {
+          "unsupported_lab_heldout": 0.0025,
+          "unsupported_field": 0.0108,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 7,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 81.0,
+        "val_accept_rate": 0.6909,
+        "far": {
+          "unsupported_lab_heldout": 0.0031,
+          "unsupported_field": 0.0124,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 7,
+        "plantdoc_useful": 4,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 81.5,
+        "val_accept_rate": 0.6972,
+        "far": {
+          "unsupported_lab_heldout": 0.0031,
+          "unsupported_field": 0.0132,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 8,
+        "plantdoc_useful": 5,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 82.0,
+        "val_accept_rate": 0.7048,
+        "far": {
+          "unsupported_lab_heldout": 0.0035,
+          "unsupported_field": 0.0139,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 8,
+        "plantdoc_useful": 5,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 82.5,
+        "val_accept_rate": 0.7119,
+        "far": {
+          "unsupported_lab_heldout": 0.0037,
+          "unsupported_field": 0.0139,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 9,
+        "plantdoc_useful": 6,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 83.0,
+        "val_accept_rate": 0.7203,
+        "far": {
+          "unsupported_lab_heldout": 0.0043,
+          "unsupported_field": 0.0147,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 9,
+        "plantdoc_useful": 6,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 83.5,
+        "val_accept_rate": 0.726,
+        "far": {
+          "unsupported_lab_heldout": 0.0052,
+          "unsupported_field": 0.0155,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 11,
+        "plantdoc_useful": 7,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 84.0,
+        "val_accept_rate": 0.7332,
+        "far": {
+          "unsupported_lab_heldout": 0.0056,
+          "unsupported_field": 0.0163,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 11,
+        "plantdoc_useful": 7,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 84.5,
+        "val_accept_rate": 0.7408,
+        "far": {
+          "unsupported_lab_heldout": 0.006,
+          "unsupported_field": 0.0178,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 13,
+        "plantdoc_useful": 9,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 85.0,
+        "val_accept_rate": 0.7487,
+        "far": {
+          "unsupported_lab_heldout": 0.0064,
+          "unsupported_field": 0.0186,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 13,
+        "plantdoc_useful": 9,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 85.5,
+        "val_accept_rate": 0.7555,
+        "far": {
+          "unsupported_lab_heldout": 0.007,
+          "unsupported_field": 0.0209,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 13,
+        "plantdoc_useful": 9,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 86.0,
+        "val_accept_rate": 0.7634,
+        "far": {
+          "unsupported_lab_heldout": 0.0073,
+          "unsupported_field": 0.024,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 15,
+        "plantdoc_useful": 9,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 86.5,
+        "val_accept_rate": 0.772,
+        "far": {
+          "unsupported_lab_heldout": 0.0087,
+          "unsupported_field": 0.0248,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 15,
+        "plantdoc_useful": 9,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 87.0,
+        "val_accept_rate": 0.7798,
+        "far": {
+          "unsupported_lab_heldout": 0.0102,
+          "unsupported_field": 0.0248,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 15,
+        "plantdoc_useful": 9,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 87.5,
+        "val_accept_rate": 0.7873,
+        "far": {
+          "unsupported_lab_heldout": 0.0108,
+          "unsupported_field": 0.0263,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 17,
+        "plantdoc_useful": 11,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 88.0,
+        "val_accept_rate": 0.7955,
+        "far": {
+          "unsupported_lab_heldout": 0.0112,
+          "unsupported_field": 0.0287,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 17,
+        "plantdoc_useful": 11,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 88.5,
+        "val_accept_rate": 0.8027,
+        "far": {
+          "unsupported_lab_heldout": 0.0126,
+          "unsupported_field": 0.0294,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 17,
+        "plantdoc_useful": 11,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 89.0,
+        "val_accept_rate": 0.8112,
+        "far": {
+          "unsupported_lab_heldout": 0.0126,
+          "unsupported_field": 0.0294,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 17,
+        "plantdoc_useful": 11,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 89.5,
+        "val_accept_rate": 0.8194,
+        "far": {
+          "unsupported_lab_heldout": 0.0149,
+          "unsupported_field": 0.0341,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 22,
+        "plantdoc_useful": 14,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 90.0,
+        "val_accept_rate": 0.8255,
+        "far": {
+          "unsupported_lab_heldout": 0.0157,
+          "unsupported_field": 0.0341,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 23,
+        "plantdoc_useful": 15,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 90.5,
+        "val_accept_rate": 0.8349,
+        "far": {
+          "unsupported_lab_heldout": 0.0164,
+          "unsupported_field": 0.0349,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 23,
+        "plantdoc_useful": 15,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 91.0,
+        "val_accept_rate": 0.8427,
+        "far": {
+          "unsupported_lab_heldout": 0.0182,
+          "unsupported_field": 0.038,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 23,
+        "plantdoc_useful": 15,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 91.5,
+        "val_accept_rate": 0.8515,
+        "far": {
+          "unsupported_lab_heldout": 0.0211,
+          "unsupported_field": 0.0418,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 25,
+        "plantdoc_useful": 16,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 92.0,
+        "val_accept_rate": 0.859,
+        "far": {
+          "unsupported_lab_heldout": 0.0228,
+          "unsupported_field": 0.0457,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 26,
+        "plantdoc_useful": 17,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 92.5,
+        "val_accept_rate": 0.8668,
+        "far": {
+          "unsupported_lab_heldout": 0.0251,
+          "unsupported_field": 0.0488,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 26,
+        "plantdoc_useful": 17,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 93.0,
+        "val_accept_rate": 0.8744,
+        "far": {
+          "unsupported_lab_heldout": 0.0282,
+          "unsupported_field": 0.0519,
+          "non_plant_objects": 0.0
+        },
+        "plantdoc_covered": 28,
+        "plantdoc_useful": 18,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 93.5,
+        "val_accept_rate": 0.8831,
+        "far": {
+          "unsupported_lab_heldout": 0.0327,
+          "unsupported_field": 0.0589,
+          "non_plant_objects": 0.0007
+        },
+        "plantdoc_covered": 29,
+        "plantdoc_useful": 19,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 94.0,
+        "val_accept_rate": 0.8919,
+        "far": {
+          "unsupported_lab_heldout": 0.0364,
+          "unsupported_field": 0.0658,
+          "non_plant_objects": 0.0007
+        },
+        "plantdoc_covered": 30,
+        "plantdoc_useful": 20,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 94.5,
+        "val_accept_rate": 0.9011,
+        "far": {
+          "unsupported_lab_heldout": 0.0435,
+          "unsupported_field": 0.0736,
+          "non_plant_objects": 0.0007
+        },
+        "plantdoc_covered": 36,
+        "plantdoc_useful": 23,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 95.0,
+        "val_accept_rate": 0.9089,
+        "far": {
+          "unsupported_lab_heldout": 0.0538,
+          "unsupported_field": 0.0782,
+          "non_plant_objects": 0.0007
+        },
+        "plantdoc_covered": 37,
+        "plantdoc_useful": 23,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 95.5,
+        "val_accept_rate": 0.9173,
+        "far": {
+          "unsupported_lab_heldout": 0.0627,
+          "unsupported_field": 0.0852,
+          "non_plant_objects": 0.0007
+        },
+        "plantdoc_covered": 41,
+        "plantdoc_useful": 26,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 96.0,
+        "val_accept_rate": 0.9258,
+        "far": {
+          "unsupported_lab_heldout": 0.0733,
+          "unsupported_field": 0.0899,
+          "non_plant_objects": 0.0007
+        },
+        "plantdoc_covered": 43,
+        "plantdoc_useful": 27,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 96.5,
+        "val_accept_rate": 0.9352,
+        "far": {
+          "unsupported_lab_heldout": 0.0851,
+          "unsupported_field": 0.0976,
+          "non_plant_objects": 0.0007
+        },
+        "plantdoc_covered": 45,
+        "plantdoc_useful": 27,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 97.0,
+        "val_accept_rate": 0.9434,
+        "far": {
+          "unsupported_lab_heldout": 0.1,
+          "unsupported_field": 0.11,
+          "non_plant_objects": 0.0013
+        },
+        "plantdoc_covered": 51,
+        "plantdoc_useful": 29,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 97.5,
+        "val_accept_rate": 0.9516,
+        "far": {
+          "unsupported_lab_heldout": 0.1238,
+          "unsupported_field": 0.127,
+          "non_plant_objects": 0.0033
+        },
+        "plantdoc_covered": 57,
+        "plantdoc_useful": 30,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 98.0,
+        "val_accept_rate": 0.9608,
+        "far": {
+          "unsupported_lab_heldout": 0.1464,
+          "unsupported_field": 0.1441,
+          "non_plant_objects": 0.004
+        },
+        "plantdoc_covered": 64,
+        "plantdoc_useful": 34,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 98.5,
+        "val_accept_rate": 0.9704,
+        "far": {
+          "unsupported_lab_heldout": 0.1858,
+          "unsupported_field": 0.1905,
+          "non_plant_objects": 0.0173
+        },
+        "plantdoc_covered": 69,
+        "plantdoc_useful": 37,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 99.0,
+        "val_accept_rate": 0.979,
+        "far": {
+          "unsupported_lab_heldout": 0.2193,
+          "unsupported_field": 0.2293,
+          "non_plant_objects": 0.038
+        },
+        "plantdoc_covered": 73,
+        "plantdoc_useful": 39,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 99.5,
+        "val_accept_rate": 0.9882,
+        "far": {
+          "unsupported_lab_heldout": 0.2512,
+          "unsupported_field": 0.299,
+          "non_plant_objects": 0.0787
+        },
+        "plantdoc_covered": 80,
+        "plantdoc_useful": 42,
+        "plantdoc_n": 105
+      },
+      {
+        "percentile": 100.0,
+        "val_accept_rate": 0.9975,
+        "far": {
+          "unsupported_lab_heldout": 0.291,
+          "unsupported_field": 0.5809,
+          "non_plant_objects": 0.5127
+        },
+        "plantdoc_covered": 99,
+        "plantdoc_useful": 52,
+        "plantdoc_n": 105
+      }
+    ]
+  }
+}
