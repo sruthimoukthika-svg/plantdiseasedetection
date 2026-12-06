@@ -30,11 +30,16 @@ from backend.services.predictor import Predictor  # noqa: E402
 
 # ----------------------------------------------------------------- settings
 BACKBONE = os.getenv("PDAI_BACKBONE", "efficientnet_b0")
-# Which trained variant to serve. "" is the frozen-backbone baseline;
-# "finetuned" serves the end-to-end fine-tuned checkpoint. Evaluation
-# artefacts are read under the same slug, so the metrics the API reports
-# always describe the weights it is actually running.
-MODEL_TAG = os.getenv("PDAI_MODEL_TAG", "").strip()
+# Which trained variant to serve. "finetuned" is the end-to-end fine-tuned
+# backbone and is the default: at a matched false-accept budget on
+# unsupported field plants it gives roughly twice as many correct
+# in-the-wild answers as the frozen baseline. Set PDAI_MODEL_TAG="" to
+# serve the frozen-backbone baseline instead, which is more accurate on
+# laboratory imagery and safer on unsupported field plants but close to
+# useless on real-world photographs. Evaluation artefacts are read under
+# the same slug, so the metrics the API reports always describe the
+# weights it is actually running.
+MODEL_TAG = os.getenv("PDAI_MODEL_TAG", "finetuned").strip()
 MODEL_SLUG = f"{BACKBONE}_{MODEL_TAG}" if MODEL_TAG else BACKBONE
 MODEL_DIR = Path(os.getenv("PDAI_MODEL_DIR", REPO_ROOT / "checkpoints"))
 MAX_UPLOAD_BYTES = int(os.getenv("PDAI_MAX_UPLOAD_BYTES", 10 * 1024 * 1024))

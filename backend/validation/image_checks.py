@@ -12,13 +12,17 @@ to plausibly be foliage.
 """
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 
 import numpy as np
 from PIL import Image
 
 MIN_SIDE = 64               # below this, detail is gone
-MAX_PIXELS = 25_000_000     # decompression-bomb guard
+# Decompression-bomb guard. Configurable because the right ceiling depends
+# on how much memory the deployment can afford to have a single upload
+# claim, not on anything about plants.
+MAX_PIXELS = int(os.getenv("PDAI_MAX_IMAGE_PIXELS", 25_000_000))
 MIN_LAPLACIAN_VAR = 12.0    # blur floor
 MIN_VEGETATION_FRAC = 0.045  # fraction of plausibly-foliage pixels
 
