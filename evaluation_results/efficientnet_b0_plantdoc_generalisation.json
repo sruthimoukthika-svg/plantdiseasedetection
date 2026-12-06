@@ -9,6 +9,8 @@
   "useful_rate_correct_over_total": 0.0762,
   "crop_accuracy_given_covered": 0.8824,
   "macro_f1_rejection_counts_as_miss": 0.1268,
+  "accuracy_with_rejection_disabled": 0.4667,
+  "crop_accuracy_with_rejection_disabled": 0.8476,
   "rejection_reasons": {
     "unsupported_image": 88
   },

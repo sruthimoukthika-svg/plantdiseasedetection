@@ -180,6 +180,12 @@ def model_info() -> dict:
                 k: v.get("false_accept_rate")
                 for k, v in (STATE.get("rejection", {}).get("ood_sets") or {}).items()
             },
+            # The MEASURED share of genuine supported leaves accepted, not the
+            # target it was calibrated against. The About page quotes this, so
+            # a recalibration cannot leave the site advertising a stale rate.
+            "genuine_accept_rate": (
+                STATE.get("rejection", {}).get("in_distribution") or {}
+            ).get("val_accept_rate"),
         },
         "low_support_classes": m.get("low_support_classes"),
         "in_the_wild_benchmark": {
@@ -194,7 +200,8 @@ def model_info() -> dict:
                 STATE.get("plantdoc", {}).get("accuracy_given_covered"),
             "useful_rate":
                 STATE.get("plantdoc", {}).get("useful_rate_correct_over_total"),
-            "accuracy_with_rejection_disabled": 0.2457,
+            "accuracy_with_rejection_disabled": STATE.get("plantdoc", {}).get(
+                "accuracy_with_rejection_disabled"),
             "interpretation":
                 "The system is built for close-up photographs of a single "
                 "leaf. On casual in-the-wild photographs it rejects most "

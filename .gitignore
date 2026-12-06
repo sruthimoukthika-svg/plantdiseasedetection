@@ -44,3 +44,6 @@ Thumbs.db
 
 # Local transfer bundles
 *.bundle
+
+# TypeScript incremental build cache
+*.tsbuildinfo

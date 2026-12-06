@@ -172,9 +172,10 @@ export default async function AboutPage() {
           </p>
           <p className="mt-3 text-[14px] leading-relaxed text-warn-700">
             We chose to keep it this way. Turning rejection off would let it
-            answer most of the time, but it would be wrong three times in four
-            and would also label four in five random photographs as a plant
-            disease. Declining to answer is the more useful failure.
+            answer almost every upload, but roughly half of those answers would
+            be wrong, and a large share of entirely random photographs would be
+            labelled with a plant disease. Declining to answer is the more
+            useful failure.
           </p>
         </div>
       </section>
@@ -219,10 +220,13 @@ export default async function AboutPage() {
           ))}
         </dl>
         <p className="mt-3 text-[13px] leading-relaxed text-ink-faint">
-          The thresholds are set to accept about 90% of genuine supported leaves.
-          Pushing that to 95% would roughly double the number of unsupported images
-          wrongly accepted, so the system is deliberately tuned to turn away a
-          borderline real leaf rather than guess at an unsupported one.
+          The thresholds accept {rej.genuine_accept_rate
+            ? pct(rej.genuine_accept_rate)
+            : "most"}{" "}
+          of genuine supported leaves. Loosening them raises the number of
+          unsupported images wrongly accepted faster than it raises the number of
+          real leaves let through, so the system is deliberately tuned to turn
+          away a borderline real leaf rather than guess at an unsupported one.
         </p>
       </section>
 

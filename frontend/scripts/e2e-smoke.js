@@ -2,7 +2,9 @@
  *  Asserts the scan gating contract, the accepted path, and that a rejected
  *  image shows NO prediction UI at all. */
 const { chromium } = require('playwright');
-const LEAF = process.env.LEAF, NONPLANT = process.env.NONPLANT;
+const { resolveFixtures } = require('./fixtures');
+const { LEAF, NONPLANT } = resolveFixtures();
+
 let failed = 0;
 const check = (name, cond) => {
   console.log(`  ${cond ? 'PASS' : 'FAIL'}  ${name}`);

@@ -1,7 +1,8 @@
 const { chromium } = require('playwright');
 const { AxeBuilder } = require('@axe-core/playwright');
 
-const LEAF = process.env.LEAF;
+const { resolveFixtures } = require('./fixtures');
+const { LEAF } = resolveFixtures();
 const PAGES = [['home','/'],['scanner','/scanner'],['plants','/plants'],['about','/about']];
 
 (async () => {

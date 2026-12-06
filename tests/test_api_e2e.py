@@ -30,6 +30,34 @@ def sample(pat, k, seed=11):
 
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 60
 
+# Contract floors, not a record of what the model happens to score today.
+# They are set well below current measurements so that ordinary retraining
+# noise does not fail the suite, while a real regression does. Current:
+# tomato accepts 78%, potato 93%, grape 95%; non-plant rejection 100%;
+# unsupported plants 95%.
+MIN_ACCEPT_SUPPORTED = 0.60       # genuine supported leaves given an answer
+MIN_CORRECT_SUPPORTED = 0.55      # ...and the answer is right
+MIN_REJECT_NON_PLANT = 0.95       # people, animals, objects, vehicles, food
+MIN_REJECT_UNSUPPORTED_PLANT = 0.80   # real plants of unsupported species
+
+failures: list[str] = []
+checks = 0
+
+
+def assert_min(label, value, floor):
+    global checks
+    checks += 1
+    if value < floor:
+        failures.append(f"{label}: {value:.3f} < required {floor:.3f}")
+
+
+def assert_max(label, value, ceiling):
+    global checks
+    checks += 1
+    if value > ceiling:
+        failures.append(f"{label}: {value} > allowed {ceiling}")
+
+
 print("=" * 76)
 print(f"SUPPORTED LEAVES (test split) - should be ACCEPTED   n={N}/crop")
 print("=" * 76)
@@ -54,6 +82,10 @@ for crop in ('tomato', 'potato', 'grape'):
             errs[b.get('reason', '?')] += 1
     print(f"  {crop:7s} accepted {acc:3d}/{len(pick)} ({acc/len(pick):.1%})   "
           f"correct {cor:3d}/{len(pick)} ({cor/len(pick):.1%})   rejections {dict(errs)}")
+    assert_min(f"{crop}: accepted", acc / len(pick), MIN_ACCEPT_SUPPORTED)
+    assert_min(f"{crop}: correct", cor / len(pick), MIN_CORRECT_SUPPORTED)
+    assert_max(f"{crop}: HTTP errors",
+               sum(v for k, v in errs.items() if k.startswith("http")), 0)
 
 print()
 print("=" * 76)
@@ -87,3 +119,21 @@ for name, pat in [
     extra = f"  HTTP-errors {http_err}" if http_err else ""
     print(f"  {name:38s} rejected {rej:3d}/{len(fs)} ({rej/len(fs):.1%}){extra}")
     print(f"      {dict(reasons)}")
+    floor = (MIN_REJECT_NON_PLANT if pat.startswith('datasets/ood/non_plant')
+             else MIN_REJECT_UNSUPPORTED_PLANT)
+    assert_min(f"{name}: rejected", rej / len(fs), floor)
+    # An HTTP error is not a rejection. Counting one as a pass is how an
+    # earlier version of this file reported "12/12 rejected" when every
+    # request had in fact failed in transport.
+    assert_max(f"{name}: HTTP errors", http_err, 0)
+
+
+print()
+print("=" * 76)
+if failures:
+    print(f"FAILED: {len(failures)} check(s)")
+    for f_ in failures:
+        print(f"  {f_}")
+    raise SystemExit(1)
+print(f"ALL {checks} CHECKS PASSED")
+raise SystemExit(0)

@@ -29,6 +29,7 @@ import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import torch
 from PIL import Image
 
 REPO = Path(__file__).resolve().parent.parent
@@ -166,6 +167,36 @@ def main() -> int:
     for (t, g), k in conf_pairs.most_common(8):
         print(f"    {t:30s} -> {g:30s} {k}")
 
+    # Accuracy with rejection removed entirely: the gate's choice is forced
+    # among the three supported crops and the distance/energy thresholds are
+    # ignored. This separates the two failure modes - it shows how much of the
+    # in-the-wild gap is the classifier rather than the rejection threshold,
+    # which a coverage figure alone cannot tell you. Measured per variant,
+    # because it is a property of the weights, not a constant.
+    n_sup = len(pred.crop_index)
+    forced_n = forced_correct = forced_crop_correct = 0
+    with torch.no_grad():
+        for path_, crop, cid in items:
+            try:
+                im = Image.open(path_)
+                im.load()
+                im = im.convert("RGB")
+            except Exception:  # noqa: BLE001
+                continue
+            z = pred.features(pred.transform(im).unsqueeze(0))
+            # restrict to the supported crops, discarding any unsupported logit
+            ci = int(pred.gate(z)[0, :n_sup].argmax().item())
+            crop_hat = pred.inv_crop[ci]
+            k = int(pred.heads[crop_hat](z)[0].argmax().item())
+            forced_n += 1
+            forced_crop_correct += int(crop_hat == crop)
+            forced_correct += int(crop_hat == crop
+                                  and pred.inv_cond[crop_hat][k] == cid)
+    rej_off = round(forced_correct / forced_n, 4) if forced_n else None
+    rej_off_crop = round(forced_crop_correct / forced_n, 4) if forced_n else None
+    print(f"\n  rejection removed entirely: accuracy {rej_off} "
+          f"(crop only {rej_off_crop}) over {forced_n} images")
+
     out = {
         "benchmark": "PlantDoc held-out generalisation",
         "splits_evaluated": args.splits,
@@ -179,6 +210,8 @@ def main() -> int:
         "useful_rate_correct_over_total": round(useful, 4),
         "crop_accuracy_given_covered": round(crop_correct / covered, 4) if covered else None,
         "macro_f1_rejection_counts_as_miss": round(macro_f1, 4),
+        "accuracy_with_rejection_disabled": rej_off,
+        "crop_accuracy_with_rejection_disabled": rej_off_crop,
         "rejection_reasons": dict(reject_reasons),
         "per_class": rows,
         "top_confusions": [
